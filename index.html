@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>共享接单中心 - 前端演示</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg-1: #f6efe6;
+        --bg-2: #fbead4;
+        --ink: #1b1a16;
+        --muted: #5d564f;
+        --accent: #e4701d;
+        --accent-2: #1c9aa9;
+        --accent-3: #2e5bff;
+        --card: rgba(255, 255, 255, 0.88);
+        --glass: rgba(255, 255, 255, 0.52);
+        --shadow: 0 18px 40px rgba(19, 14, 9, 0.14);
+        --radius-lg: 28px;
+        --radius-md: 18px;
+        --radius-sm: 12px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Sora", "Noto Sans SC", "PingFang SC", sans-serif;
+        background: radial-gradient(circle at top left, #fff4dd 0%, transparent 48%),
+          radial-gradient(circle at 12% 65%, #f7d7b5 0%, transparent 54%),
+          linear-gradient(135deg, var(--bg-1), var(--bg-2));
+        color: var(--ink);
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      body.drawer-open {
+        overflow: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: repeating-linear-gradient(
+          120deg,
+          rgba(255, 255, 255, 0.25),
+          rgba(255, 255, 255, 0.25) 12px,
+          rgba(255, 255, 255, 0) 12px,
+          rgba(255, 255, 255, 0) 24px
+        );
+        opacity: 0.25;
+        pointer-events: none;
+      }
+
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(0px);
+        opacity: 0.5;
+        z-index: 0;
+        animation: float 12s ease-in-out infinite;
+      }
+
+      .orb.one {
+        width: 320px;
+        height: 320px;
+        background: radial-gradient(circle, rgba(28, 154, 169, 0.45), transparent 70%);
+        top: -120px;
+        right: -80px;
+      }
+
+      .orb.two {
+        width: 260px;
+        height: 260px;
+        background: radial-gradient(circle, rgba(228, 112, 29, 0.35), transparent 65%);
+        bottom: -120px;
+        left: -80px;
+        animation-delay: -6s;
+      }
+
+      main.shell {
+        width: min(1200px, 92vw);
+        margin: 0 auto;
+        padding: 32px 0 70px;
+        position: relative;
+        z-index: 1;
+      }
+
+      header.topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 22px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .brand-mark {
+        width: 44px;
+        height: 44px;
+        border-radius: 16px;
+        background: linear-gradient(140deg, var(--accent), #ffb46b);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        color: #1b1207;
+        box-shadow: var(--shadow);
+      }
+
+      .brand h1 {
+        font-size: clamp(20px, 2.4vw, 28px);
+        margin: 0;
+        letter-spacing: -0.02em;
+      }
+
+      .pill {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(27, 26, 22, 0.08);
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+
+      .hero-card {
+        background: var(--card);
+        border-radius: var(--radius-lg);
+        padding: 22px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(8px);
+        animation: fadeUp 0.6s ease forwards;
+      }
+
+      .hero-card h2 {
+        font-size: clamp(24px, 3.4vw, 34px);
+        margin: 6px 0 10px;
+        letter-spacing: -0.03em;
+      }
+
+      .hero-card p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0 0 14px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .hero-actions .btn {
+        padding: 8px 16px;
+        font-size: 12px;
+      }
+
+      .btn {
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        font-weight: 600;
+        border-radius: 999px;
+        padding: 10px 18px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn.primary {
+        background: linear-gradient(135deg, var(--accent), #ffb96f);
+        color: #1b1207;
+        box-shadow: 0 12px 20px rgba(228, 112, 29, 0.3);
+      }
+
+      .btn.ghost {
+        background: rgba(27, 26, 22, 0.08);
+        color: var(--ink);
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        animation: fadeUp 0.6s ease forwards;
+        animation-delay: 0.1s;
+        opacity: 0;
+      }
+
+      .stat-card {
+        background: var(--glass);
+        border-radius: var(--radius-md);
+        padding: 12px;
+        display: grid;
+        gap: 6px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(27, 26, 22, 0.08);
+      }
+
+      .stat-value {
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .stat-label {
+        font-size: 11px;
+        color: var(--muted);
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      .filters {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.7fr) minmax(0, 1fr);
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .search-box,
+      .select-box,
+      .chip-group {
+        background: var(--card);
+        border-radius: var(--radius-md);
+        padding: 10px 12px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(8px);
+      }
+
+      .search-box input,
+      .select-box select {
+        width: 100%;
+        border: none;
+        background: transparent;
+        font-size: 13px;
+        font-family: inherit;
+        color: var(--ink);
+        outline: none;
+      }
+
+      .chip-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .chip {
+        padding: 5px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(27, 26, 22, 0.12);
+        background: transparent;
+        font-size: 11px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .chip.active {
+        background: var(--accent-2);
+        color: white;
+        border-color: transparent;
+      }
+
+      .board {
+        display: grid;
+        gap: 16px;
+      }
+
+      .board-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .board-header h3 {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: -0.01em;
+      }
+
+      .board-header span {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .orders {
+        display: grid;
+        gap: 12px;
+      }
+
+      .order-card {
+        background: var(--card);
+        border-radius: var(--radius-md);
+        padding: 14px 16px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.9fr);
+        gap: 14px;
+        align-items: center;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(27, 26, 22, 0.06);
+        animation: fadeUp 0.45s ease forwards;
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      .order-main h4 {
+        margin: 4px 0 6px;
+        font-size: 16px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .company-line {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .company-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent-2);
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 6px;
+        align-items: center;
+      }
+
+      .tag {
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(27, 26, 22, 0.08);
+        font-size: 11px;
+      }
+
+      .tag.alert {
+        background: rgba(228, 112, 29, 0.2);
+        color: #7c3a0a;
+      }
+
+      .order-sub {
+        font-size: 12px;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+      }
+
+      .order-side {
+        display: grid;
+        gap: 8px;
+        align-content: center;
+      }
+
+      .side-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .side-meta {
+        font-size: 12px;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+      }
+
+      .status-pill {
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .status-pill.available {
+        background: rgba(28, 154, 169, 0.18);
+        color: #0c5861;
+      }
+
+      .status-pill.claimed {
+        background: rgba(228, 112, 29, 0.2);
+        color: #7c3a0a;
+      }
+
+      .ratio-card {
+        background: rgba(27, 26, 22, 0.06);
+        padding: 6px 10px;
+        border-radius: var(--radius-sm);
+        font-size: 12px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .actions .btn {
+        padding: 6px 12px;
+        font-size: 11px;
+      }
+
+      .btn.disabled {
+        background: rgba(27, 26, 22, 0.15);
+        color: rgba(27, 26, 22, 0.45);
+        cursor: not-allowed;
+      }
+
+      .empty-state {
+        background: var(--glass);
+        border-radius: var(--radius-md);
+        padding: 32px;
+        text-align: center;
+        color: var(--muted);
+        border: 1px dashed rgba(27, 26, 22, 0.18);
+      }
+
+      .pagination {
+        margin-top: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .pagination .btn {
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+
+      .page-info {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .pagination.hidden {
+        display: none;
+      }
+
+      .drawer {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        justify-content: flex-end;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+        z-index: 20;
+      }
+
+      .drawer.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .drawer-backdrop {
+        flex: 1;
+        background: rgba(15, 12, 9, 0.45);
+        backdrop-filter: blur(2px);
+      }
+
+      .drawer-panel {
+        width: min(520px, 92vw);
+        height: 100%;
+        background: var(--card);
+        border-left: 1px solid rgba(27, 26, 22, 0.12);
+        padding: 22px;
+        display: grid;
+        gap: 18px;
+        overflow-y: auto;
+        transform: translateX(24px);
+        transition: transform 0.3s ease;
+        box-shadow: -24px 0 50px rgba(19, 14, 9, 0.2);
+      }
+
+      .drawer.open .drawer-panel {
+        transform: translateX(0);
+      }
+
+      .drawer-header {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: flex-start;
+      }
+
+      .drawer-header h3 {
+        margin: 10px 0 4px;
+        font-size: 22px;
+        letter-spacing: -0.02em;
+      }
+
+      .drawer-sub {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .drawer-content {
+        display: grid;
+        gap: 18px;
+      }
+
+      .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .detail-card {
+        background: rgba(255, 255, 255, 0.78);
+        border-radius: var(--radius-sm);
+        padding: 14px;
+        border: 1px solid rgba(27, 26, 22, 0.08);
+        box-shadow: 0 12px 24px rgba(19, 14, 9, 0.08);
+      }
+
+      .detail-card h4 {
+        margin: 0 0 10px;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .detail-list {
+        display: grid;
+        gap: 8px;
+        font-size: 13px;
+      }
+
+      .detail-row {
+        display: grid;
+        grid-template-columns: 90px 1fr;
+        gap: 10px;
+      }
+
+      .detail-row span {
+        color: var(--muted);
+      }
+
+      .detail-actions {
+        margin-top: 12px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .detail-actions .btn {
+        padding: 8px 14px;
+        font-size: 12px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        background: rgba(28, 154, 169, 0.16);
+        color: #0c5861;
+      }
+
+      .badge.urgent {
+        background: rgba(228, 112, 29, 0.2);
+        color: #7c3a0a;
+      }
+
+      .badge.low {
+        background: rgba(27, 26, 22, 0.1);
+        color: var(--muted);
+      }
+
+      .timeline {
+        display: grid;
+        gap: 12px;
+      }
+
+      .timeline-item {
+        display: grid;
+        grid-template-columns: 14px 1fr;
+        gap: 10px;
+      }
+
+      .timeline-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent-2);
+        margin-top: 4px;
+      }
+
+      .timeline-item h5 {
+        margin: 0;
+        font-size: 13px;
+      }
+
+      .timeline-item p {
+        margin: 4px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(12px);
+        }
+      }
+
+      @media (max-width: 960px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .stats-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .filters {
+          grid-template-columns: 1fr;
+        }
+        .order-card {
+          grid-template-columns: 1fr;
+        }
+        .detail-grid {
+          grid-template-columns: 1fr;
+        }
+        .drawer-panel {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">SO</div>
+          <div>
+            <h1>共享接单中心</h1>
+            <div class="pill">demo only</div>
+          </div>
+        </div>
+        <div class="pill">当前用户: 周予</div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-card">
+          <div class="pill">23个系统统一展示</div>
+          <h2>用一个面板完成共享岗位领取与分成。</h2>
+          <p>
+            聚合分公司共享岗位，支持快速筛选、领取和状态回写展示。演示模式数据为模拟数据，不接后端。
+          </p>
+          <div class="hero-actions">
+            <button class="btn primary">发起共享岗位</button>
+            <button class="btn ghost">查看接单规则</button>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-total">23</div>
+            <div class="stat-label">共享岗位总数</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-available">0</div>
+            <div class="stat-label">当前可领取</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-claimed">0</div>
+            <div class="stat-label">已被领取</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-expiring">0</div>
+            <div class="stat-label">即将到期</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="filters">
+        <div class="search-box">
+          <input id="searchInput" type="text" placeholder="搜索岗位名称/城市/公司" />
+        </div>
+        <div class="select-box">
+          <select id="companySelect">
+            <option value="all">全部分公司</option>
+          </select>
+        </div>
+        <div class="chip-group" id="statusChips">
+          <button class="chip active" data-status="all">全部</button>
+          <button class="chip" data-status="available">可领取</button>
+          <button class="chip" data-status="claimed">已领取</button>
+          <button class="chip" data-status="expiring">即将到期</button>
+        </div>
+      </section>
+
+      <section class="board">
+        <div class="board-header">
+          <h3>共享岗位列表</h3>
+          <span id="boardCount">0 条结果</span>
+        </div>
+        <div class="orders" id="orderList"></div>
+        <div class="pagination" id="pagination">
+          <button class="btn ghost" data-page="prev" id="pagePrev">上一页</button>
+          <div class="page-info" id="pageInfo">第 1 / 1 页</div>
+          <button class="btn ghost" data-page="next" id="pageNext">下一页</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="drawer" id="drawer" aria-hidden="true">
+      <div class="drawer-backdrop" data-action="close-drawer"></div>
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <div>
+            <div class="pill">共享岗位详情</div>
+            <h3 id="drawerTitle">-</h3>
+            <div class="drawer-sub" id="drawerMeta"></div>
+          </div>
+          <button class="btn ghost" data-action="close-drawer">关闭</button>
+        </div>
+        <div class="drawer-content" id="drawerContent"></div>
+      </div>
+    </div>
+
+    <script>
+      const currentUser = { id: "u_me", name: "周予" };
+
+      const companies = [
+        { id: "C01", name: "华东分公司", color: "#1c9aa9" },
+        { id: "C02", name: "华南分公司", color: "#e4701d" },
+        { id: "C03", name: "华北分公司", color: "#2e5bff" },
+        { id: "C04", name: "西南分公司", color: "#d64c4c" },
+        { id: "C05", name: "西北分公司", color: "#7c3aed" },
+        { id: "C06", name: "华中分公司", color: "#16a34a" },
+        { id: "C07", name: "东北分公司", color: "#0f766e" },
+        { id: "C08", name: "长三角分公司", color: "#c2410c" },
+        { id: "C09", name: "珠三角分公司", color: "#6366f1" },
+        { id: "C10", name: "成渝分公司", color: "#0891b2" },
+        { id: "C11", name: "苏皖分公司", color: "#8b5cf6" },
+        { id: "C12", name: "浙闽分公司", color: "#f97316" },
+        { id: "C13", name: "赣湘分公司", color: "#0ea5e9" },
+        { id: "C14", name: "两湖分公司", color: "#dc2626" },
+        { id: "C15", name: "京津冀分公司", color: "#14b8a6" },
+        { id: "C16", name: "沪杭分公司", color: "#f59e0b" },
+        { id: "C17", name: "粤港分公司", color: "#22c55e" },
+        { id: "C18", name: "海南分公司", color: "#4f46e5" },
+        { id: "C19", name: "云贵分公司", color: "#10b981" },
+        { id: "C20", name: "广西分公司", color: "#ef4444" },
+        { id: "C21", name: "晋陕分公司", color: "#0ea5e9" },
+        { id: "C22", name: "青甘分公司", color: "#f43f5e" },
+        { id: "C23", name: "内蒙分公司", color: "#3b82f6" }
+      ];
+
+      const jobTemplates = [
+        {
+          title: "高级Java后端工程师",
+          location: "上海",
+          level: "P6",
+          salary: "25-35k",
+          dept: "平台研发",
+          tags: ["微服务", "高并发"]
+        },
+        {
+          title: "数据分析师",
+          location: "广州",
+          level: "P5",
+          salary: "18-25k",
+          dept: "数据中心",
+          tags: ["SQL", "BI"]
+        },
+        {
+          title: "资深招聘BP",
+          location: "北京",
+          level: "M1",
+          salary: "20-30k",
+          dept: "人力资源",
+          tags: ["校园招聘", "组织发展"]
+        },
+        {
+          title: "前端工程师",
+          location: "杭州",
+          level: "P5",
+          salary: "20-28k",
+          dept: "体验设计",
+          tags: ["React", "设计系统"]
+        },
+        {
+          title: "AI算法工程师",
+          location: "深圳",
+          level: "P7",
+          salary: "35-45k",
+          dept: "智能产品",
+          tags: ["推荐", "模型优化"]
+        },
+        {
+          title: "运营策略经理",
+          location: "成都",
+          level: "M2",
+          salary: "22-32k",
+          dept: "增长中心",
+          tags: ["增长", "渠道"]
+        },
+        {
+          title: "产品经理",
+          location: "南京",
+          level: "P6",
+          salary: "23-33k",
+          dept: "业务中台",
+          tags: ["B端", "流程优化"]
+        }
+      ];
+
+      const ratios = ["6:4", "7:3", "5:5", "8:2"];
+      const claimers = ["陈悦", "李嘉", "孙宁", "赵凌", "苏航", "郑可"];
+      const priorities = ["高", "中", "低"];
+      const channels = ["社招", "校招", "猎头", "内推"];
+      const policies = [
+        "系统默认 7:3（回写即时）",
+        "协同岗位 6:4（共享期 7 天）",
+        "战略岗位 5:5（需审批）",
+        "渠道激励 8:2（30 天内有效）"
+      ];
+      const contacts = [
+        "HRBP 林溪 135-2401-9922",
+        "招聘经理 乔安 139-6201-6618",
+        "用人经理 罗森 186-1180-9921",
+        "业务负责人 余珂 137-5560-3381",
+        "人力专员 林滢 158-3360-9902",
+        "协同专员 贺西 136-8901-4410"
+      ];
+      const summaries = [
+        "负责订单中台核心模块建设，目标 T+30 交付上线。",
+        "补齐华南增长线数据能力，聚焦业务洞察和指标体系。",
+        "支持区域校招项目落地，保障关键岗位交付节奏。",
+        "推动设计系统落地，提升体验一致性与交付效率。",
+        "参与智能推荐项目，提升召回与排序效果。",
+        "统筹运营策略执行，优化渠道与转化链路。",
+        "优化 B 端流程，沉淀可复用的业务中台能力。"
+      ];
+      const requirementsPool = [
+        ["3 年以上相关经验", "熟悉业务流程拆解", "具备跨团队协作能力"],
+        ["数据分析能力扎实", "能独立完成指标体系搭建", "对业务敏感度高"],
+        ["熟悉招聘流程", "有校招或社招项目经验", "沟通推进能力强"],
+        ["熟悉 React 生态", "关注性能与可维护性", "具备设计系统经验"],
+        ["具备算法落地经验", "熟悉模型评估与优化", "具备工程化能力"],
+        ["具备策略落地经验", "擅长跨部门协作", "结果导向"],
+        ["有 B 端产品经验", "擅长需求分析", "推动方案落地"]
+      ];
+      const owners = ["唐昕", "郑禾", "邱璟", "蓝沁", "林远", "程栩", "韩迦"];
+      const shareDurationDays = 7;
+
+      const orders = companies.map((company, index) => {
+        const template = jobTemplates[index % jobTemplates.length];
+        const claimed = index % 4 === 0;
+        const daysLeft = 2 + (index % 6);
+        return {
+          id: `JOB-${1001 + index}`,
+          companyId: company.id,
+          companyName: company.name,
+          color: company.color,
+          title: template.title,
+          location: template.location,
+          level: template.level,
+          salary: template.salary,
+          dept: template.dept,
+          tags: template.tags,
+          headcount: 1 + (index % 3),
+          priority: priorities[index % priorities.length],
+          channel: channels[index % channels.length],
+          sharePolicy: policies[index % policies.length],
+          contact: contacts[index % contacts.length],
+          summary: summaries[index % summaries.length],
+          requirements: requirementsPool[index % requirementsPool.length],
+          owner: owners[index % owners.length],
+          ratio: ratios[index % ratios.length],
+          status: claimed ? "claimed" : "available",
+          claimerId: claimed ? `u_${index}` : null,
+          claimerName: claimed ? claimers[index % claimers.length] : null,
+          claimTime: claimed ? new Date(Date.now() - (index + 1) * 3600 * 1000) : null,
+          daysLeft
+        };
+      });
+
+      const filters = {
+        search: "",
+        company: "all",
+        status: "all"
+      };
+      const paginationState = {
+        page: 1,
+        perPage: 10,
+        totalPages: 1
+      };
+
+      const orderList = document.getElementById("orderList");
+      const boardCount = document.getElementById("boardCount");
+      const statTotal = document.getElementById("stat-total");
+      const statAvailable = document.getElementById("stat-available");
+      const statClaimed = document.getElementById("stat-claimed");
+      const statExpiring = document.getElementById("stat-expiring");
+      const paginationEl = document.getElementById("pagination");
+      const pageInfo = document.getElementById("pageInfo");
+      const pagePrev = document.getElementById("pagePrev");
+      const pageNext = document.getElementById("pageNext");
+      const drawer = document.getElementById("drawer");
+      const drawerTitle = document.getElementById("drawerTitle");
+      const drawerMeta = document.getElementById("drawerMeta");
+      const drawerContent = document.getElementById("drawerContent");
+      let activeOrderId = null;
+
+      function renderStats() {
+        const total = orders.length;
+        const available = orders.filter((order) => order.status === "available").length;
+        const claimed = orders.filter((order) => order.status === "claimed").length;
+        const expiring = orders.filter((order) => order.daysLeft <= 2).length;
+        statTotal.textContent = total;
+        statAvailable.textContent = available;
+        statClaimed.textContent = claimed;
+        statExpiring.textContent = expiring;
+      }
+
+      function formatClaimTime(date) {
+        if (!date) return "未领取";
+        const hours = Math.max(1, Math.round((Date.now() - date.getTime()) / 3600000));
+        return `${hours} 小时前`;
+      }
+
+      function getClaimState(order) {
+        const claimable = order.status === "available";
+        const claimedByMe = order.claimerId === currentUser.id;
+        return {
+          claimable,
+          claimedByMe,
+          label: claimable ? "领取" : claimedByMe ? "释放" : "已被领取",
+          className: claimable || claimedByMe ? "primary" : "disabled"
+        };
+      }
+
+      function getUrgency(order) {
+        if (order.daysLeft <= 2) return { label: "即将到期", className: "urgent" };
+        if (order.daysLeft <= 4) return { label: "需关注", className: "" };
+        return { label: "充裕", className: "low" };
+      }
+
+      function getPriorityClass(priority) {
+        if (priority === "高") return "urgent";
+        if (priority === "低") return "low";
+        return "";
+      }
+
+      function buildTimeline(order) {
+        const shareDays = Math.max(0, shareDurationDays - order.daysLeft);
+        const shareTime = shareDays === 0 ? "刚刚" : `${shareDays} 天前`;
+        const items = [
+          {
+            title: "发布共享",
+            time: shareTime,
+            note: `${order.companyName} 发布共享岗位`
+          }
+        ];
+        if (order.status === "claimed") {
+          items.push({
+            title: "领取成功",
+            time: formatClaimTime(order.claimTime),
+            note: `领取人 ${order.claimerName}`
+          });
+        }
+        items.push({
+          title: "状态回写",
+          time: "实时",
+          note: "接单中心与分公司系统已同步"
+        });
+        return items;
+      }
+
+      function openDrawer(order) {
+        if (!order) return;
+        activeOrderId = order.id;
+        const { label: actionLabel, className: actionClass } = getClaimState(order);
+        const urgency = getUrgency(order);
+        drawerTitle.textContent = order.title;
+        drawerMeta.innerHTML = `
+          <span>${order.companyName}</span>
+          <span>· ${order.id}</span>
+          <span>· ${order.location}</span>
+          <span class="badge ${urgency.className}">${urgency.label}</span>
+          <span class="badge ${getPriorityClass(order.priority)}">${order.priority}优先级</span>
+          <span class="badge">${order.channel}</span>
+        `;
+        const timelineHtml = buildTimeline(order)
+          .map(
+            (item) => `
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div>
+                <h5>${item.title} · ${item.time}</h5>
+                <p>${item.note}</p>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+        const requirementsHtml = order.requirements.map((req) => `<div>· ${req}</div>`).join("");
+        drawerContent.innerHTML = `
+          <div class="detail-grid">
+            <div class="detail-card">
+              <h4>岗位概况</h4>
+              <div class="detail-list">
+                <div class="detail-row"><span>部门</span><strong>${order.dept}</strong></div>
+                <div class="detail-row"><span>薪资范围</span><strong>${order.salary}</strong></div>
+                <div class="detail-row"><span>职级</span><strong>${order.level}</strong></div>
+                <div class="detail-row"><span>人数</span><strong>${order.headcount} 人</strong></div>
+                <div class="detail-row"><span>标签</span><strong>${order.tags.join(" / ")}</strong></div>
+              </div>
+            </div>
+            <div class="detail-card">
+              <h4>共享规则</h4>
+              <div class="detail-list">
+                <div class="detail-row"><span>分成比例</span><strong>${order.ratio}</strong></div>
+                <div class="detail-row"><span>共享策略</span><strong>${order.sharePolicy}</strong></div>
+                <div class="detail-row"><span>共享有效期</span><strong>剩余 ${order.daysLeft} 天</strong></div>
+                <div class="detail-row"><span>发起人</span><strong>${order.owner}</strong></div>
+              </div>
+            </div>
+            <div class="detail-card">
+              <h4>领取状态</h4>
+              <div class="detail-list">
+                <div class="detail-row"><span>当前状态</span><strong>${order.status === "available" ? "可领取" : "已领取"}</strong></div>
+                <div class="detail-row"><span>领取人</span><strong>${order.claimerName || "未领取"}</strong></div>
+                <div class="detail-row"><span>领取时间</span><strong>${formatClaimTime(order.claimTime)}</strong></div>
+                <div class="detail-row"><span>联系人</span><strong>${order.contact}</strong></div>
+              </div>
+              <div class="detail-actions">
+                <button class="btn ${actionClass}" data-action="claim" data-id="${order.id}">
+                  ${actionLabel}
+                </button>
+                <button class="btn ghost" data-action="close-drawer">关闭</button>
+              </div>
+            </div>
+            <div class="detail-card">
+              <h4>岗位描述</h4>
+              <div class="detail-list">
+                <div>${order.summary}</div>
+                ${requirementsHtml}
+              </div>
+            </div>
+          </div>
+          <div class="detail-card">
+            <h4>流转记录</h4>
+            <div class="timeline">${timelineHtml}</div>
+          </div>
+        `;
+        drawer.classList.add("open");
+        drawer.setAttribute("aria-hidden", "false");
+        document.body.classList.add("drawer-open");
+      }
+
+      function closeDrawer() {
+        activeOrderId = null;
+        drawer.classList.remove("open");
+        drawer.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("drawer-open");
+      }
+
+      function matchesFilter(order) {
+        const searchTerm = filters.search.trim().toLowerCase();
+        const searchable = `${order.title} ${order.location} ${order.companyName}`.toLowerCase();
+        if (searchTerm && !searchable.includes(searchTerm)) return false;
+        if (filters.company !== "all" && order.companyId !== filters.company) return false;
+        if (filters.status === "expiring" && order.daysLeft > 2) return false;
+        if (filters.status !== "all" && filters.status !== "expiring" && order.status !== filters.status)
+          return false;
+        return true;
+      }
+
+      function renderOrders() {
+        const filtered = orders.filter(matchesFilter);
+        const totalPages = Math.max(1, Math.ceil(filtered.length / paginationState.perPage));
+        paginationState.totalPages = totalPages;
+        if (paginationState.page > totalPages) {
+          paginationState.page = totalPages;
+        }
+        const page = paginationState.page;
+        orderList.innerHTML = "";
+        if (!filtered.length) {
+          boardCount.textContent = "0 条结果";
+          orderList.innerHTML = `<div class="empty-state">没有匹配的共享岗位，尝试调整筛选条件。</div>`;
+          paginationEl.classList.add("hidden");
+          pageInfo.textContent = "第 0 / 0 页";
+          pagePrev.disabled = true;
+          pageNext.disabled = true;
+          pagePrev.classList.add("disabled");
+          pageNext.classList.add("disabled");
+          return;
+        }
+
+        paginationEl.classList.remove("hidden");
+        boardCount.textContent = `共 ${filtered.length} 条 · 第 ${page}/${totalPages} 页`;
+        pageInfo.textContent = `第 ${page} / ${totalPages} 页`;
+        const prevDisabled = page <= 1;
+        const nextDisabled = page >= totalPages;
+        pagePrev.disabled = prevDisabled;
+        pagePrev.classList.toggle("disabled", prevDisabled);
+        pageNext.disabled = nextDisabled;
+        pageNext.classList.toggle("disabled", nextDisabled);
+
+        const start = (page - 1) * paginationState.perPage;
+        const paged = filtered.slice(start, start + paginationState.perPage);
+
+        const cards = paged
+          .map((order) => {
+            const statusLabel = order.status === "available" ? "可领取" : "已领取";
+            const { label: actionLabel, className: actionClass } = getClaimState(order);
+            const expiringTag = order.daysLeft <= 2 ? `<span class="tag alert">即将到期</span>` : "";
+            return `
+            <article class="order-card">
+              <div class="order-main">
+                <div class="company-line">
+                  <span class="company-dot" style="background:${order.color}"></span>
+                  <span>${order.companyName}</span>
+                  <span>· ${order.id}</span>
+                </div>
+                <h4>${order.title}</h4>
+                <div class="meta-row">
+                  <span class="tag">${order.location}</span>
+                  <span class="tag">${order.level}</span>
+                  <span class="tag">${order.salary}</span>
+                  <span class="tag">${order.dept}</span>
+                  <span class="tag">${order.headcount}人</span>
+                  <span class="tag">${order.priority}优先</span>
+                  ${expiringTag}
+                </div>
+                <div class="order-sub">
+                  <span>标签: ${order.tags.join(" / ")}</span>
+                  <span>有效期: 剩余 ${order.daysLeft} 天</span>
+                </div>
+              </div>
+              <div class="order-side">
+                <div class="side-top">
+                  <div class="status-pill ${order.status}">
+                    ${statusLabel}
+                  </div>
+                  <div class="ratio-card">分成: ${order.ratio}</div>
+                </div>
+                <div class="side-meta">
+                  <span>领取人: ${order.claimerName || "未领取"}</span>
+                  <span>领取时间: ${formatClaimTime(order.claimTime)}</span>
+                </div>
+                <div class="actions">
+                  <button class="btn ${actionClass}" data-action="claim" data-id="${order.id}">
+                    ${actionLabel}
+                  </button>
+                  <button class="btn ghost" data-action="detail" data-id="${order.id}">
+                    查看详情
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+          })
+          .join("");
+        orderList.innerHTML = cards;
+      }
+
+      function handleAction(event) {
+        const trigger = event.target.closest("[data-action]");
+        if (!trigger) return;
+        const action = trigger.dataset.action;
+        if (action === "close-drawer") {
+          closeDrawer();
+          return;
+        }
+        const id = trigger.dataset.id;
+        if (!id) return;
+        const order = orders.find((item) => item.id === id);
+        if (!order) return;
+        if (action === "detail") {
+          openDrawer(order);
+          return;
+        }
+        if (action === "claim") {
+          if (order.status === "available") {
+            order.status = "claimed";
+            order.claimerId = currentUser.id;
+            order.claimerName = currentUser.name;
+            order.claimTime = new Date();
+          } else if (order.status === "claimed" && order.claimerId === currentUser.id) {
+            order.status = "available";
+            order.claimerId = null;
+            order.claimerName = null;
+            order.claimTime = null;
+          }
+          renderStats();
+          renderOrders();
+          if (activeOrderId === order.id) {
+            openDrawer(order);
+          }
+        }
+      }
+
+      function initFilters() {
+        const companySelect = document.getElementById("companySelect");
+        companies.forEach((company) => {
+          const option = document.createElement("option");
+          option.value = company.id;
+          option.textContent = company.name;
+          companySelect.appendChild(option);
+        });
+
+        companySelect.addEventListener("change", (event) => {
+          filters.company = event.target.value;
+          paginationState.page = 1;
+          renderOrders();
+        });
+
+        document.getElementById("searchInput").addEventListener("input", (event) => {
+          filters.search = event.target.value;
+          paginationState.page = 1;
+          renderOrders();
+        });
+
+        document.getElementById("statusChips").addEventListener("click", (event) => {
+          const target = event.target.closest(".chip");
+          if (!target) return;
+          document.querySelectorAll(".chip").forEach((chip) => chip.classList.remove("active"));
+          target.classList.add("active");
+          filters.status = target.dataset.status;
+          paginationState.page = 1;
+          renderOrders();
+        });
+      }
+
+      paginationEl.addEventListener("click", (event) => {
+        const target = event.target.closest("[data-page]");
+        if (!target || target.disabled) return;
+        const direction = target.dataset.page;
+        if (direction === "prev") {
+          paginationState.page = Math.max(1, paginationState.page - 1);
+        }
+        if (direction === "next") {
+          paginationState.page = Math.min(paginationState.totalPages, paginationState.page + 1);
+        }
+        renderOrders();
+      });
+
+      orderList.addEventListener("click", handleAction);
+      drawer.addEventListener("click", handleAction);
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && drawer.classList.contains("open")) {
+          closeDrawer();
+        }
+      });
+      initFilters();
+      renderStats();
+      renderOrders();
+    </script>
+  </body>
+</html>
