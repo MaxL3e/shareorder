@@ -103,6 +103,7 @@
         justify-content: space-between;
         gap: 24px;
         margin-bottom: 22px;
+        flex-wrap: wrap;
       }
 
       .brand {
@@ -136,6 +137,57 @@
         font-size: 11px;
         letter-spacing: 0.04em;
         text-transform: uppercase;
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .view-switch {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px;
+        border-radius: 999px;
+        background: var(--glass);
+        border: 1px solid rgba(27, 26, 22, 0.12);
+      }
+
+      .switch-btn {
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .switch-btn.active {
+        background: var(--accent-2);
+        color: #fff;
+        box-shadow: 0 10px 18px rgba(28, 154, 169, 0.25);
+      }
+
+      .switch-badge {
+        padding: 2px 6px;
+        border-radius: 999px;
+        background: rgba(27, 26, 22, 0.12);
+        font-size: 10px;
+        color: var(--muted);
+      }
+
+      .switch-btn.active .switch-badge {
+        background: rgba(255, 255, 255, 0.3);
+        color: #fff;
       }
 
       .hero {
@@ -475,6 +527,271 @@
         display: none;
       }
 
+      .view-panel {
+        display: none;
+      }
+
+      .view-panel.active {
+        display: block;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .work-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+
+      .work-hero .stats-grid {
+        opacity: 1;
+        animation: none;
+      }
+
+      .work-orders {
+        display: grid;
+        gap: 14px;
+      }
+
+      .work-card {
+        background: var(--card);
+        border-radius: var(--radius-lg);
+        padding: 18px;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(27, 26, 22, 0.06);
+        display: grid;
+        gap: 14px;
+      }
+
+      .work-head {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .work-title {
+        margin: 4px 0 0;
+        font-size: 18px;
+      }
+
+      .work-meta {
+        font-size: 12px;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+      }
+
+      .work-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .work-block {
+        background: rgba(255, 255, 255, 0.78);
+        border-radius: var(--radius-sm);
+        padding: 12px;
+        border: 1px solid rgba(27, 26, 22, 0.08);
+      }
+
+      .work-block.full {
+        grid-column: 1 / -1;
+      }
+
+      .work-block h5 {
+        margin: 0 0 8px;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .resume-list {
+        display: grid;
+        gap: 8px;
+      }
+
+      .resume-item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 10px;
+        border-radius: 12px;
+        background: rgba(27, 26, 22, 0.06);
+      }
+
+      .resume-title {
+        font-weight: 600;
+        font-size: 13px;
+      }
+
+      .resume-meta {
+        font-size: 12px;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        margin-top: 4px;
+      }
+
+      .resume-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .resume-select {
+        border: 1px solid rgba(27, 26, 22, 0.12);
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 999px;
+        font-size: 11px;
+        padding: 4px 8px;
+        font-family: inherit;
+        color: var(--ink);
+      }
+
+      .resume-status {
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .resume-status.screen {
+        background: rgba(28, 154, 169, 0.16);
+        color: #0c5861;
+      }
+
+      .resume-status.recommended {
+        background: rgba(46, 91, 255, 0.16);
+        color: #1f2f8c;
+      }
+
+      .resume-status.interview {
+        background: rgba(228, 112, 29, 0.2);
+        color: #7c3a0a;
+      }
+
+      .resume-status.offer {
+        background: rgba(34, 197, 94, 0.2);
+        color: #166534;
+      }
+
+      .resume-status.onboard {
+        background: rgba(22, 163, 74, 0.24);
+        color: #14532d;
+      }
+
+      .resume-status.reject {
+        background: rgba(27, 26, 22, 0.14);
+        color: var(--muted);
+      }
+
+      .partner-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        font-size: 12px;
+      }
+
+      .partner-chip {
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(27, 26, 22, 0.08);
+      }
+
+      .share-mode {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      .resume-summary {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      .share-inline {
+        display: grid;
+        gap: 6px;
+        font-size: 12px;
+      }
+
+      .split-list,
+      .milestone-list {
+        display: grid;
+        gap: 6px;
+        font-size: 12px;
+      }
+
+      .split-item,
+      .milestone-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        background: rgba(27, 26, 22, 0.06);
+        border-radius: 10px;
+        padding: 6px 8px;
+      }
+
+      .milestone-status {
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .milestone-status.paid {
+        color: #0c5861;
+      }
+
+      .milestone-status.due {
+        color: #7c3a0a;
+      }
+
+      .milestone-status.pending {
+        color: var(--muted);
+      }
+
+      .pipeline {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .pipeline-step {
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        background: rgba(27, 26, 22, 0.08);
+        color: var(--muted);
+      }
+
+      .pipeline-step.done {
+        background: rgba(28, 154, 169, 0.16);
+        color: #0c5861;
+      }
+
+      .pipeline-step.current {
+        background: rgba(228, 112, 29, 0.2);
+        color: #7c3a0a;
+      }
+
+      .detail-row.multiline {
+        align-items: start;
+      }
+
       .drawer {
         position: fixed;
         inset: 0;
@@ -668,6 +985,9 @@
         .hero {
           grid-template-columns: 1fr;
         }
+        .work-hero {
+          grid-template-columns: 1fr;
+        }
         .stats-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
@@ -678,6 +998,9 @@
           grid-template-columns: 1fr;
         }
         .detail-grid {
+          grid-template-columns: 1fr;
+        }
+        .work-grid {
           grid-template-columns: 1fr;
         }
         .drawer-panel {
@@ -698,70 +1021,168 @@
             <div class="pill">demo only</div>
           </div>
         </div>
-        <div class="pill">当前用户: 周予</div>
+        <div class="topbar-actions">
+          <div class="view-switch">
+            <button class="switch-btn active" data-view-target="market">接单中心</button>
+            <button class="switch-btn" data-view-target="work">
+              我的做单
+              <span class="switch-badge" id="workCountBadge">0</span>
+            </button>
+            <button class="switch-btn" data-view-target="post">
+              我的发单
+              <span class="switch-badge" id="postCountBadge">0</span>
+            </button>
+          </div>
+          <div class="pill">当前用户: 周予</div>
+        </div>
       </header>
 
-      <section class="hero">
-        <div class="hero-card">
-          <div class="pill">23个系统统一展示</div>
-          <h2>用一个面板完成共享岗位领取与分成。</h2>
+      <div class="view-panel active" data-view="market">
+        <section class="hero">
+          <div class="hero-card">
+            <div class="pill">23个系统统一展示</div>
+            <h2>用一个面板完成共享岗位领取与分成。</h2>
           <p>
-            聚合分公司共享岗位，支持快速筛选、领取和状态回写展示。演示模式数据为模拟数据，不接后端。
+              聚合分公司共享岗位，支持快速筛选、领取和状态回写展示。新增多分公司协作、比例/固定分成与节点付款演示。
+              演示模式数据为模拟数据，不接后端。
           </p>
-          <div class="hero-actions">
-            <button class="btn primary">发起共享岗位</button>
-            <button class="btn ghost">查看接单规则</button>
+            <div class="hero-actions">
+              <button class="btn primary">发起共享岗位</button>
+              <button class="btn ghost">查看接单规则</button>
+            </div>
           </div>
-        </div>
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-value" id="stat-total">23</div>
-            <div class="stat-label">共享岗位总数</div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="stat-total">23</div>
+              <div class="stat-label">共享岗位总数</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-available">0</div>
+              <div class="stat-label">当前可领取</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-claimed">0</div>
+              <div class="stat-label">已被领取</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-expiring">0</div>
+              <div class="stat-label">即将到期</div>
+            </div>
           </div>
-          <div class="stat-card">
-            <div class="stat-value" id="stat-available">0</div>
-            <div class="stat-label">当前可领取</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="stat-claimed">0</div>
-            <div class="stat-label">已被领取</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="stat-expiring">0</div>
-            <div class="stat-label">即将到期</div>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section class="filters">
-        <div class="search-box">
-          <input id="searchInput" type="text" placeholder="搜索岗位名称/城市/公司" />
-        </div>
-        <div class="select-box">
-          <select id="companySelect">
-            <option value="all">全部分公司</option>
-          </select>
-        </div>
-        <div class="chip-group" id="statusChips">
-          <button class="chip active" data-status="all">全部</button>
-          <button class="chip" data-status="available">可领取</button>
-          <button class="chip" data-status="claimed">已领取</button>
-          <button class="chip" data-status="expiring">即将到期</button>
-        </div>
-      </section>
+        <section class="filters">
+          <div class="search-box">
+            <input id="searchInput" type="text" placeholder="搜索岗位名称/城市/公司" />
+          </div>
+          <div class="select-box">
+            <select id="companySelect">
+              <option value="all">全部分公司</option>
+            </select>
+          </div>
+          <div class="chip-group" id="statusChips">
+            <button class="chip active" data-status="all">全部</button>
+            <button class="chip" data-status="available">可领取</button>
+            <button class="chip" data-status="claimed">已领取</button>
+            <button class="chip" data-status="expiring">即将到期</button>
+          </div>
+        </section>
 
-      <section class="board">
-        <div class="board-header">
-          <h3>共享岗位列表</h3>
-          <span id="boardCount">0 条结果</span>
-        </div>
-        <div class="orders" id="orderList"></div>
-        <div class="pagination" id="pagination">
-          <button class="btn ghost" data-page="prev" id="pagePrev">上一页</button>
-          <div class="page-info" id="pageInfo">第 1 / 1 页</div>
-          <button class="btn ghost" data-page="next" id="pageNext">下一页</button>
-        </div>
-      </section>
+        <section class="board">
+          <div class="board-header">
+            <h3>共享岗位列表</h3>
+            <span id="boardCount">0 条结果</span>
+          </div>
+          <div class="orders" id="orderList"></div>
+          <div class="pagination" id="pagination">
+            <button class="btn ghost" data-page="prev" id="pagePrev">上一页</button>
+            <div class="page-info" id="pageInfo">第 1 / 1 页</div>
+            <button class="btn ghost" data-page="next" id="pageNext">下一页</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="view-panel" data-view="work">
+        <section class="work-hero">
+          <div class="hero-card">
+            <div class="pill">我的做单</div>
+            <h2>已领取岗位的协作与进度总览。</h2>
+            <p>
+              展示我接单后的协作分公司、分成模式与节点付款，并按招聘流程追踪当前进度。
+            </p>
+            <div class="hero-actions">
+              <button class="btn ghost" data-view-target="market">返回接单中心</button>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="stat-my-total">0</div>
+              <div class="stat-label">我领取的单</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-my-active">0</div>
+              <div class="stat-label">进行中</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-my-onboard">0</div>
+              <div class="stat-label">已入职</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-my-due">0</div>
+              <div class="stat-label">待支付节点</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="board">
+          <div class="board-header">
+            <h3>我的做单列表</h3>
+            <span id="workBoardCount">0 条</span>
+          </div>
+          <div class="work-orders" id="workOrderList"></div>
+          <div class="empty-state hidden" id="workEmpty">你还没有领取订单，先去接单中心领取吧。</div>
+        </section>
+      </div>
+
+      <div class="view-panel" data-view="post">
+        <section class="work-hero">
+          <div class="hero-card">
+            <div class="pill">我的发单</div>
+            <h2>我发布的订单已被协作分公司领取。</h2>
+            <p>查看别人推荐给我的简历，并对简历标记招聘流程阶段。</p>
+            <div class="hero-actions">
+              <button class="btn ghost" data-view-target="market">返回接单中心</button>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="stat-post-total">0</div>
+              <div class="stat-label">我发布的单</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-post-claimed">0</div>
+              <div class="stat-label">被领取</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-post-resume">0</div>
+              <div class="stat-label">收到简历</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-post-pending">0</div>
+              <div class="stat-label">待推进</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="board">
+          <div class="board-header">
+            <h3>我发布的订单</h3>
+            <span id="postBoardCount">0 条</span>
+          </div>
+          <div class="work-orders" id="postOrderList"></div>
+          <div class="empty-state hidden" id="postEmpty">暂无被接单的发单，等协作分公司领取。</div>
+        </section>
+      </div>
     </main>
 
     <div class="drawer" id="drawer" aria-hidden="true">
@@ -781,6 +1202,23 @@
 
     <script>
       const currentUser = { id: "u_me", name: "周予" };
+      const pipelineStages = ["初筛", "推荐", "面试", "offer", "入职"];
+      const milestoneStatusLabels = {
+        paid: "已支付",
+        due: "待支付",
+        pending: "未到期"
+      };
+      const resumeStatusClassMap = {
+        初筛: "screen",
+        推荐: "recommended",
+        面试: "interview",
+        offer: "offer",
+        入职: "onboard",
+        淘汰: "reject"
+      };
+      const candidateNames = ["林澈", "周允", "谢雯", "李旻", "陈屿", "曹安", "伍珊", "叶舟", "苏黎", "赵衡"];
+      const candidateSources = ["内推", "猎头", "社招", "校招"];
+      const candidateUpdates = ["刚刚", "1 天前", "2 天前", "3 天前", "5 天前"];
 
       const companies = [
         { id: "C01", name: "华东分公司", color: "#1c9aa9" },
@@ -867,14 +1305,47 @@
         }
       ];
 
-      const ratios = ["6:4", "7:3", "5:5", "8:2"];
+      const ratioPlans = [
+        { splits: [60, 40] },
+        { splits: [50, 30, 20] },
+        { splits: [70, 30] }
+      ];
+      const fixedPlans = [
+        {
+          total: 12000,
+          milestones: [
+            { stage: "推荐", amount: 3000 },
+            { stage: "面试", amount: 3000 },
+            { stage: "offer", amount: 4000 },
+            { stage: "入职", amount: 2000 }
+          ]
+        },
+        {
+          total: 18000,
+          milestones: [
+            { stage: "初筛", amount: 3000 },
+            { stage: "推荐", amount: 4000 },
+            { stage: "面试", amount: 5000 },
+            { stage: "入职", amount: 6000 }
+          ]
+        },
+        {
+          total: 16000,
+          milestones: [
+            { stage: "推荐", amount: 4000 },
+            { stage: "面试", amount: 4000 },
+            { stage: "offer", amount: 4000 },
+            { stage: "入职", amount: 4000 }
+          ]
+        }
+      ];
       const claimers = ["陈悦", "李嘉", "孙宁", "赵凌", "苏航", "郑可"];
       const priorities = ["高", "中", "低"];
       const channels = ["社招", "校招", "猎头", "内推"];
       const policies = [
         "系统默认 7:3（回写即时）",
         "协同岗位 6:4（共享期 7 天）",
-        "战略岗位 5:5（需审批）",
+        "固定金额 12k（节点付款）",
         "渠道激励 8:2（30 天内有效）"
       ];
       const contacts = [
@@ -906,10 +1377,230 @@
       const owners = ["唐昕", "郑禾", "邱璟", "蓝沁", "林远", "程栩", "韩迦"];
       const shareDurationDays = 7;
 
+      function formatAmount(amount) {
+        const value = amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        return `¥${value}`;
+      }
+
+      function formatPartnerSummary(partners) {
+        return partners
+          .map((partner) => `${partner.name}${partner.role ? `(${partner.role})` : ""}`)
+          .join(" / ");
+      }
+
+      function formatPartnerShort(partners) {
+        const names = partners.map((partner) => partner.name);
+        if (names.length <= 2) return names.join(" / ");
+        return `${names[0]} +${names.length - 1}`;
+      }
+
+      function buildPipeline(progressIndex) {
+        return pipelineStages.map((stage, index) => {
+          let status = "pending";
+          if (index < progressIndex) status = "done";
+          if (index === progressIndex) status = "current";
+          return { stage, status };
+        });
+      }
+
+      function pickPartners(startIndex, count) {
+        const partners = [];
+        for (let i = 0; i < count; i += 1) {
+          partners.push(companies[(startIndex + i) % companies.length]);
+        }
+        return partners;
+      }
+
+      function buildMilestones(items, progressIndex) {
+        return items.map((item) => {
+          const stageIndex = pipelineStages.indexOf(item.stage);
+          let status = "pending";
+          if (stageIndex >= 0 && stageIndex < progressIndex) {
+            status = "paid";
+          } else if (stageIndex === progressIndex) {
+            status = "due";
+          }
+          return { ...item, status };
+        });
+      }
+
+      function buildCollaboration(index, progressIndex) {
+        const useRatio = index % 2 === 0;
+        if (useRatio) {
+          const plan = ratioPlans[index % ratioPlans.length];
+          const partners = pickPartners(index, plan.splits.length).map((partner, idx) => ({
+            ...partner,
+            ratio: plan.splits[idx],
+            role: idx === 0 ? "发起方" : "协作方"
+          }));
+          return {
+            mode: "ratio",
+            label: "比例分成",
+            partners,
+            ratioLabel: partners.map((partner) => partner.ratio).join(":"),
+            ratioSummary: partners.map((partner) => `${partner.name} ${partner.ratio}%`).join(" / ")
+          };
+        }
+        const plan = fixedPlans[index % fixedPlans.length];
+        const partnerCount = 2 + (index % 2);
+        const partners = pickPartners(index, partnerCount).map((partner, idx) => ({
+          ...partner,
+          role: idx === 0 ? "发起方" : "协作方"
+        }));
+        return {
+          mode: "fixed",
+          label: "固定金额",
+          partners,
+          total: plan.total,
+          milestones: buildMilestones(plan.milestones, progressIndex)
+        };
+      }
+
+      function buildCandidates(index, progressIndex) {
+        const count = 3 + (index % 3);
+        const base = index % candidateNames.length;
+        return Array.from({ length: count }, (_, i) => {
+          const offset = i - 1;
+          const stageIndex = Math.min(
+            pipelineStages.length - 1,
+            Math.max(0, progressIndex + offset)
+          );
+          let status = pipelineStages[stageIndex];
+          if ((index + i) % 5 === 0) {
+            status = "淘汰";
+          }
+          return {
+            name: candidateNames[(base + i) % candidateNames.length],
+            source: candidateSources[(base + i) % candidateSources.length],
+            experience: `${2 + ((index + i) % 6)} 年经验`,
+            update: candidateUpdates[(base + i) % candidateUpdates.length],
+            status
+          };
+        });
+      }
+
+      function buildInboundCandidates(index, progressIndex) {
+        const count = 2 + (index % 4);
+        const base = (index * 2) % candidateNames.length;
+        return Array.from({ length: count }, (_, i) => {
+          const stageIndex = Math.min(
+            pipelineStages.length - 1,
+            Math.max(0, progressIndex + (i % 2))
+          );
+          let status = pipelineStages[stageIndex];
+          if ((index + i) % 6 === 0) {
+            status = "淘汰";
+          }
+          return {
+            id: `${index}-${i}`,
+            name: candidateNames[(base + i) % candidateNames.length],
+            recommender: claimers[(base + i) % claimers.length],
+            recommenderCompany: companies[(index + i + 4) % companies.length].name,
+            experience: `${3 + ((index + i) % 6)} 年经验`,
+            update: candidateUpdates[(base + i) % candidateUpdates.length],
+            status
+          };
+        });
+      }
+
+      function getShareBadge(order) {
+        const { collaboration } = order;
+        if (collaboration.mode === "ratio") {
+          return `比例 ${collaboration.ratioLabel}`;
+        }
+        return `固定 ${formatAmount(collaboration.total)}`;
+      }
+
+      function renderSplitList(partners) {
+        return `
+          <div class="split-list">
+            ${partners
+              .map(
+                (partner) => `
+              <div class="split-item">
+                <span>${partner.name}</span>
+                <strong>${partner.ratio}%</strong>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        `;
+      }
+
+      function renderMilestoneList(milestones) {
+        return `
+          <div class="milestone-list">
+            ${milestones
+              .map(
+                (milestone) => `
+              <div class="milestone-item">
+                <span>${milestone.stage}</span>
+                <span>${formatAmount(milestone.amount)}</span>
+                <span class="milestone-status ${milestone.status}">
+                  ${milestoneStatusLabels[milestone.status]}
+                </span>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        `;
+      }
+
+      function renderPipeline(pipeline) {
+        return pipeline
+          .map((step) => `<span class="pipeline-step ${step.status}">${step.stage}</span>`)
+          .join("");
+      }
+
+      function getResumeStatusClass(status) {
+        return resumeStatusClassMap[status] || "screen";
+      }
+
+      function renderStatusOptions(currentStatus) {
+        const stages = [...pipelineStages, "淘汰"];
+        return stages
+          .map(
+            (stage) =>
+              `<option value="${stage}" ${stage === currentStatus ? "selected" : ""}>${stage}</option>`
+          )
+          .join("");
+      }
+
+      function summarizeCandidates(candidates) {
+        const counts = {
+          初筛: 0,
+          推荐: 0,
+          面试: 0,
+          offer: 0,
+          入职: 0,
+          淘汰: 0
+        };
+        candidates.forEach((candidate) => {
+          if (counts[candidate.status] !== undefined) {
+            counts[candidate.status] += 1;
+          }
+        });
+        return [
+          `共 ${candidates.length} 份`,
+          `初筛 ${counts["初筛"]}`,
+          `推荐 ${counts["推荐"]}`,
+          `面试 ${counts["面试"]}`,
+          `offer ${counts.offer}`,
+          `入职 ${counts["入职"]}`,
+          `淘汰 ${counts["淘汰"]}`
+        ].join(" · ");
+      }
+
       const orders = companies.map((company, index) => {
         const template = jobTemplates[index % jobTemplates.length];
-        const claimed = index % 4 === 0;
+        const postedByMe = index % 8 === 0;
+        const claimedByMe = !postedByMe && index % 9 === 0;
+        const claimed = index % 4 === 0 || claimedByMe || postedByMe;
         const daysLeft = 2 + (index % 6);
+        const progressIndex = index % pipelineStages.length;
+        const collaboration = buildCollaboration(index, progressIndex);
         return {
           id: `JOB-${1001 + index}`,
           companyId: company.id,
@@ -928,13 +1619,23 @@
           contact: contacts[index % contacts.length],
           summary: summaries[index % summaries.length],
           requirements: requirementsPool[index % requirementsPool.length],
-          owner: owners[index % owners.length],
-          ratio: ratios[index % ratios.length],
+          owner: postedByMe ? currentUser.name : owners[index % owners.length],
+          collaboration,
+          ratio: collaboration.mode === "ratio" ? collaboration.ratioLabel : null,
           status: claimed ? "claimed" : "available",
-          claimerId: claimed ? `u_${index}` : null,
-          claimerName: claimed ? claimers[index % claimers.length] : null,
+          claimerId: claimed ? (claimedByMe ? currentUser.id : `u_${index}`) : null,
+          claimerName: claimed
+            ? claimedByMe
+              ? currentUser.name
+              : claimers[index % claimers.length]
+            : null,
           claimTime: claimed ? new Date(Date.now() - (index + 1) * 3600 * 1000) : null,
-          daysLeft
+          daysLeft,
+          progressIndex,
+          pipeline: buildPipeline(progressIndex),
+          candidates: buildCandidates(index, progressIndex),
+          postedByMe,
+          inboundCandidates: postedByMe ? buildInboundCandidates(index, progressIndex) : []
         };
       });
 
@@ -963,6 +1664,24 @@
       const drawerTitle = document.getElementById("drawerTitle");
       const drawerMeta = document.getElementById("drawerMeta");
       const drawerContent = document.getElementById("drawerContent");
+      const workOrderList = document.getElementById("workOrderList");
+      const workBoardCount = document.getElementById("workBoardCount");
+      const workEmpty = document.getElementById("workEmpty");
+      const workCountBadge = document.getElementById("workCountBadge");
+      const postOrderList = document.getElementById("postOrderList");
+      const postBoardCount = document.getElementById("postBoardCount");
+      const postEmpty = document.getElementById("postEmpty");
+      const postCountBadge = document.getElementById("postCountBadge");
+      const statMyTotal = document.getElementById("stat-my-total");
+      const statMyActive = document.getElementById("stat-my-active");
+      const statMyOnboard = document.getElementById("stat-my-onboard");
+      const statMyDue = document.getElementById("stat-my-due");
+      const statPostTotal = document.getElementById("stat-post-total");
+      const statPostClaimed = document.getElementById("stat-post-claimed");
+      const statPostResume = document.getElementById("stat-post-resume");
+      const statPostPending = document.getElementById("stat-post-pending");
+      const viewPanels = document.querySelectorAll(".view-panel");
+      const viewButtons = document.querySelectorAll(".view-switch [data-view-target]");
       let activeOrderId = null;
 
       function renderStats() {
@@ -1035,6 +1754,30 @@
         activeOrderId = order.id;
         const { label: actionLabel, className: actionClass } = getClaimState(order);
         const urgency = getUrgency(order);
+        const collaboration = order.collaboration;
+        const partnerSummary = formatPartnerSummary(collaboration.partners);
+        const shareModeLabel = collaboration.label;
+        const shareBreakdownLabel = collaboration.mode === "ratio" ? "比例拆分" : "节点付款";
+        const shareBreakdownHtml =
+          collaboration.mode === "ratio"
+            ? renderSplitList(collaboration.partners)
+            : renderMilestoneList(collaboration.milestones);
+        const fixedAmountRow =
+          collaboration.mode === "fixed"
+            ? `<div class="detail-row"><span>固定金额</span><strong>${formatAmount(
+                collaboration.total
+              )}</strong></div>`
+            : "";
+        const shareBreakdownRow = `
+          <div class="detail-row multiline">
+            <span>${shareBreakdownLabel}</span>
+            <div>${shareBreakdownHtml}</div>
+          </div>
+        `;
+        const workButton =
+          order.claimerId === currentUser.id
+            ? `<button class="btn ghost" data-action="go-work" data-id="${order.id}">进入做单</button>`
+            : "";
         drawerTitle.textContent = order.title;
         drawerMeta.innerHTML = `
           <span>${order.companyName}</span>
@@ -1071,9 +1814,12 @@
               </div>
             </div>
             <div class="detail-card">
-              <h4>共享规则</h4>
+              <h4>协作与分成</h4>
               <div class="detail-list">
-                <div class="detail-row"><span>分成比例</span><strong>${order.ratio}</strong></div>
+                <div class="detail-row"><span>合作分公司</span><strong>${partnerSummary}</strong></div>
+                <div class="detail-row"><span>分成模式</span><strong>${shareModeLabel}</strong></div>
+                ${fixedAmountRow}
+                ${shareBreakdownRow}
                 <div class="detail-row"><span>共享策略</span><strong>${order.sharePolicy}</strong></div>
                 <div class="detail-row"><span>共享有效期</span><strong>剩余 ${order.daysLeft} 天</strong></div>
                 <div class="detail-row"><span>发起人</span><strong>${order.owner}</strong></div>
@@ -1091,6 +1837,7 @@
                 <button class="btn ${actionClass}" data-action="claim" data-id="${order.id}">
                   ${actionLabel}
                 </button>
+                ${workButton}
                 <button class="btn ghost" data-action="close-drawer">关闭</button>
               </div>
             </div>
@@ -1169,6 +1916,8 @@
             const statusLabel = order.status === "available" ? "可领取" : "已领取";
             const { label: actionLabel, className: actionClass } = getClaimState(order);
             const expiringTag = order.daysLeft <= 2 ? `<span class="tag alert">即将到期</span>` : "";
+            const partnerSummary = formatPartnerShort(order.collaboration.partners);
+            const shareBadge = getShareBadge(order);
             return `
             <article class="order-card">
               <div class="order-main">
@@ -1189,6 +1938,7 @@
                 </div>
                 <div class="order-sub">
                   <span>标签: ${order.tags.join(" / ")}</span>
+                  <span>协作: ${partnerSummary}</span>
                   <span>有效期: 剩余 ${order.daysLeft} 天</span>
                 </div>
               </div>
@@ -1197,7 +1947,7 @@
                   <div class="status-pill ${order.status}">
                     ${statusLabel}
                   </div>
-                  <div class="ratio-card">分成: ${order.ratio}</div>
+                  <div class="ratio-card">分成: ${shareBadge}</div>
                 </div>
                 <div class="side-meta">
                   <span>领取人: ${order.claimerName || "未领取"}</span>
@@ -1219,6 +1969,280 @@
         orderList.innerHTML = cards;
       }
 
+      function getMyOrders() {
+        return orders.filter((order) => order.claimerId === currentUser.id);
+      }
+
+      function renderWorkStats(myOrders) {
+        const total = myOrders.length;
+        const completed = myOrders.filter(
+          (order) => order.progressIndex >= pipelineStages.length - 1
+        ).length;
+        const active = total - completed;
+        const dueCount = myOrders.reduce((sum, order) => {
+          if (order.collaboration.mode !== "fixed") return sum;
+          return sum + order.collaboration.milestones.filter((milestone) => milestone.status === "due").length;
+        }, 0);
+        statMyTotal.textContent = total;
+        statMyActive.textContent = active;
+        statMyOnboard.textContent = completed;
+        statMyDue.textContent = dueCount;
+      }
+
+      function renderWorkOrders() {
+        if (!workOrderList) return;
+        const myOrders = getMyOrders();
+        renderWorkStats(myOrders);
+        workCountBadge.textContent = myOrders.length;
+        workBoardCount.textContent = `${myOrders.length} 条`;
+        if (!myOrders.length) {
+          workOrderList.innerHTML = "";
+          workEmpty.classList.remove("hidden");
+          return;
+        }
+        workEmpty.classList.add("hidden");
+        workOrderList.innerHTML = myOrders
+          .map((order) => {
+            const shareModeLabel = order.collaboration.label;
+            const shareSummary =
+              order.collaboration.mode === "ratio"
+                ? order.collaboration.ratioSummary
+                : `${formatAmount(order.collaboration.total)} · ${order.collaboration.milestones.length} 节点`;
+            const splitOrMilestone =
+              order.collaboration.mode === "ratio"
+                ? renderSplitList(order.collaboration.partners)
+                : renderMilestoneList(order.collaboration.milestones);
+            const breakdownLabel = order.collaboration.mode === "ratio" ? "比例拆分" : "节点付款";
+            const stageLabel = pipelineStages[order.progressIndex] || "-";
+            const partnerChips = order.collaboration.partners
+              .map(
+                (partner) =>
+                  `<span class="partner-chip">${partner.name}${partner.role ? `·${partner.role}` : ""}</span>`
+              )
+              .join("");
+            const candidates = order.candidates || [];
+            const resumeSummary = summarizeCandidates(candidates);
+            const resumeList = candidates.length
+              ? candidates
+                  .map(
+                    (candidate) => `
+                  <div class="resume-item">
+                    <div>
+                      <div class="resume-title">${candidate.name}</div>
+                      <div class="resume-meta">
+                        <span>${candidate.experience}</span>
+                        <span>更新: ${candidate.update}</span>
+                      </div>
+                    </div>
+                    <span class="resume-status ${getResumeStatusClass(candidate.status)}">
+                      ${candidate.status}
+                    </span>
+                  </div>
+                `
+                  )
+                  .join("")
+              : `
+                <div class="resume-item">
+                  <div class="resume-title">暂无推荐简历</div>
+                  <span class="resume-status reject">-</span>
+                </div>
+              `;
+            const stateTag =
+              order.progressIndex >= pipelineStages.length - 1 ? "已完成" : "进行中";
+            return `
+              <article class="work-card" data-work-id="${order.id}">
+                <div class="work-head">
+                  <div>
+                    <div class="company-line">
+                      <span class="company-dot" style="background:${order.color}"></span>
+                      <span>${order.companyName}</span>
+                      <span>· ${order.id}</span>
+                    </div>
+                    <h4 class="work-title">${order.title}</h4>
+                    <div class="work-meta">
+                      <span>地点: ${order.location}</span>
+                      <span>职级: ${order.level}</span>
+                      <span>当前阶段: ${stageLabel}</span>
+                    </div>
+                  </div>
+                  <div class="status-pill claimed">${stateTag}</div>
+                </div>
+                <div class="work-grid">
+                  <div class="work-block">
+                    <h5>协作分公司</h5>
+                    <div class="partner-chips">${partnerChips}</div>
+                  </div>
+                  <div class="work-block">
+                    <h5>分成模式</h5>
+                    <div class="share-mode">${shareModeLabel}</div>
+                    <div class="share-inline">${shareSummary}</div>
+                  </div>
+                  <div class="work-block">
+                    <h5>招聘流程</h5>
+                    <div class="pipeline">${renderPipeline(order.pipeline)}</div>
+                  </div>
+                  <div class="work-block">
+                    <h5>${breakdownLabel}</h5>
+                    ${splitOrMilestone}
+                  </div>
+                  <div class="work-block full">
+                    <h5>我推荐的简历</h5>
+                    <div class="resume-summary">${resumeSummary}</div>
+                    <div class="resume-list">${resumeList}</div>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function getPostedOrders() {
+        return orders.filter((order) => order.postedByMe && order.status === "claimed");
+      }
+
+      function renderPostStats(postedOrders) {
+        if (!statPostTotal) return;
+        const total = postedOrders.length;
+        const claimedCount = postedOrders.filter((order) => order.claimerId !== currentUser.id).length;
+        const resumeCount = postedOrders.reduce(
+          (sum, order) => sum + order.inboundCandidates.length,
+          0
+        );
+        const pendingCount = postedOrders.reduce((sum, order) => {
+          return (
+            sum +
+            order.inboundCandidates.filter(
+              (candidate) => !["入职", "淘汰"].includes(candidate.status)
+            ).length
+          );
+        }, 0);
+        statPostTotal.textContent = total;
+        statPostClaimed.textContent = claimedCount;
+        statPostResume.textContent = resumeCount;
+        statPostPending.textContent = pendingCount;
+      }
+
+      function renderPostedOrders() {
+        if (!postOrderList) return;
+        const postedOrders = getPostedOrders();
+        renderPostStats(postedOrders);
+        postCountBadge.textContent = postedOrders.length;
+        postBoardCount.textContent = `${postedOrders.length} 条`;
+        if (!postedOrders.length) {
+          postOrderList.innerHTML = "";
+          postEmpty.classList.remove("hidden");
+          return;
+        }
+        postEmpty.classList.add("hidden");
+        postOrderList.innerHTML = postedOrders
+          .map((order) => {
+            const shareModeLabel = order.collaboration.label;
+            const shareSummary =
+              order.collaboration.mode === "ratio"
+                ? order.collaboration.ratioSummary
+                : `${formatAmount(order.collaboration.total)} · ${order.collaboration.milestones.length} 节点`;
+            const partnerChips = order.collaboration.partners
+              .map(
+                (partner) =>
+                  `<span class="partner-chip">${partner.name}${partner.role ? `·${partner.role}` : ""}</span>`
+              )
+              .join("");
+            const stageLabel = pipelineStages[order.progressIndex] || "-";
+            const candidates = order.inboundCandidates || [];
+            const resumeSummary = summarizeCandidates(candidates);
+            const resumeList = candidates.length
+              ? candidates
+                  .map(
+                    (candidate) => `
+                  <div class="resume-item">
+                    <div>
+                      <div class="resume-title">${candidate.name}</div>
+                      <div class="resume-meta">
+                        <span>推荐人: ${candidate.recommender}</span>
+                        <span>分公司: ${candidate.recommenderCompany}</span>
+                        <span>${candidate.experience}</span>
+                        <span>更新: ${candidate.update}</span>
+                      </div>
+                    </div>
+                    <div class="resume-actions">
+                      <span class="resume-status ${getResumeStatusClass(candidate.status)}">
+                        ${candidate.status}
+                      </span>
+                      <select
+                        class="resume-select"
+                        data-action="candidate-status"
+                        data-order-id="${order.id}"
+                        data-candidate-id="${candidate.id}"
+                      >
+                        ${renderStatusOptions(candidate.status)}
+                      </select>
+                    </div>
+                  </div>
+                `
+                  )
+                  .join("")
+              : `
+                <div class="resume-item">
+                  <div class="resume-title">暂无推荐简历</div>
+                  <span class="resume-status reject">-</span>
+                </div>
+              `;
+            return `
+              <article class="work-card" data-post-id="${order.id}">
+                <div class="work-head">
+                  <div>
+                    <div class="company-line">
+                      <span class="company-dot" style="background:${order.color}"></span>
+                      <span>${order.companyName}</span>
+                      <span>· ${order.id}</span>
+                    </div>
+                    <h4 class="work-title">${order.title}</h4>
+                    <div class="work-meta">
+                      <span>接单人: ${order.claimerName || "-"}</span>
+                      <span>当前阶段: ${stageLabel}</span>
+                    </div>
+                  </div>
+                  <div class="status-pill claimed">已接单</div>
+                </div>
+                <div class="work-grid">
+                  <div class="work-block">
+                    <h5>协作分公司</h5>
+                    <div class="partner-chips">${partnerChips}</div>
+                  </div>
+                  <div class="work-block">
+                    <h5>分成模式</h5>
+                    <div class="share-mode">${shareModeLabel}</div>
+                    <div class="share-inline">${shareSummary}</div>
+                  </div>
+                  <div class="work-block">
+                    <h5>招聘流程</h5>
+                    <div class="pipeline">${renderPipeline(order.pipeline)}</div>
+                  </div>
+                  <div class="work-block full">
+                    <h5>别人推荐给我的简历</h5>
+                    <div class="resume-summary">${resumeSummary}</div>
+                    <div class="resume-list">${resumeList}</div>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function setView(view) {
+        viewPanels.forEach((panel) => {
+          panel.classList.toggle("active", panel.dataset.view === view);
+        });
+        viewButtons.forEach((button) => {
+          button.classList.toggle("active", button.dataset.viewTarget === view);
+        });
+        if (drawer.classList.contains("open")) {
+          closeDrawer();
+        }
+      }
+
       function handleAction(event) {
         const trigger = event.target.closest("[data-action]");
         if (!trigger) return;
@@ -1235,6 +2259,17 @@
           openDrawer(order);
           return;
         }
+        if (action === "go-work") {
+          setView("work");
+          closeDrawer();
+          setTimeout(() => {
+            const target = document.querySelector(`[data-work-id="${order.id}"]`);
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+          }, 200);
+          return;
+        }
         if (action === "claim") {
           if (order.status === "available") {
             order.status = "claimed";
@@ -1249,10 +2284,26 @@
           }
           renderStats();
           renderOrders();
+          renderWorkOrders();
+          renderPostedOrders();
           if (activeOrderId === order.id) {
             openDrawer(order);
           }
         }
+      }
+
+      function handleCandidateStatusChange(event) {
+        const target = event.target.closest("[data-action='candidate-status']");
+        if (!target) return;
+        const orderId = target.dataset.orderId;
+        const candidateId = target.dataset.candidateId;
+        if (!orderId || !candidateId) return;
+        const order = orders.find((item) => item.id === orderId);
+        if (!order || !order.inboundCandidates) return;
+        const candidate = order.inboundCandidates.find((item) => item.id === candidateId);
+        if (!candidate) return;
+        candidate.status = target.value;
+        renderPostedOrders();
       }
 
       function initFilters() {
@@ -1287,6 +2338,14 @@
         });
       }
 
+      function initViewSwitch() {
+        document.addEventListener("click", (event) => {
+          const target = event.target.closest("[data-view-target]");
+          if (!target) return;
+          setView(target.dataset.viewTarget);
+        });
+      }
+
       paginationEl.addEventListener("click", (event) => {
         const target = event.target.closest("[data-page]");
         if (!target || target.disabled) return;
@@ -1302,14 +2361,19 @@
 
       orderList.addEventListener("click", handleAction);
       drawer.addEventListener("click", handleAction);
+      document.addEventListener("change", handleCandidateStatusChange);
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && drawer.classList.contains("open")) {
           closeDrawer();
         }
       });
       initFilters();
+      initViewSwitch();
       renderStats();
       renderOrders();
+      renderWorkOrders();
+      renderPostedOrders();
+      setView("market");
     </script>
   </body>
 </html>
