@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>共享做单平台 - 前端演示</title>
+    <title>招聘协同平台 - 前端演示</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -208,7 +208,7 @@
 
       .hero {
         display: grid;
-        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        grid-template-columns: minmax(0, 1fr);
         gap: 20px;
         margin-bottom: 12px;
       }
@@ -473,9 +473,9 @@
         border-radius: var(--radius-md);
         padding: 14px 16px;
         display: grid;
-        grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.9fr);
-        gap: 14px;
-        align-items: center;
+        grid-template-rows: auto 1fr;
+        gap: 12px;
+        align-items: stretch;
         box-shadow: var(--shadow-soft);
         backdrop-filter: blur(10px);
         border: 1px solid rgba(27, 26, 22, 0.08);
@@ -491,9 +491,40 @@
         border-color: rgba(26, 143, 156, 0.18);
       }
 
-      .order-main h4 {
-        margin: 4px 0 6px;
+      .order-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        gap: 12px;
+      }
+
+      .order-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.9fr);
+        gap: 14px;
+        align-items: stretch;
+      }
+
+      .order-main {
+        min-width: 0;
+      }
+
+      .order-title-line {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        margin-bottom: 0;
+      }
+
+      .order-title-line .company-line {
+        flex: 0 0 auto;
+      }
+
+      .order-title-line .order-title {
+        margin: 0;
         font-size: 16px;
+        min-width: 0;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -564,15 +595,15 @@
       }
 
       .order-side {
-        display: grid;
-        gap: 8px;
-        align-content: center;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
       }
 
       .side-top {
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: flex-end;
         gap: 8px;
         flex-wrap: wrap;
       }
@@ -623,17 +654,27 @@
       }
 
       .ratio-card {
-        background: rgba(27, 26, 22, 0.06);
-        padding: 6px 10px;
+        background: linear-gradient(135deg, rgba(224, 104, 26, 0.2), rgba(255, 180, 107, 0.45));
+        padding: 6px 12px;
         border-radius: var(--radius-sm);
         font-size: 12px;
-        border: 1px solid rgba(27, 26, 22, 0.08);
+        font-weight: 700;
+        color: #7c3a0a;
+        border: 1px solid rgba(224, 104, 26, 0.35);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        justify-self: center;
+        align-self: center;
+        text-align: center;
       }
 
       .actions {
         display: flex;
         gap: 6px;
         flex-wrap: wrap;
+        justify-content: flex-end;
       }
 
       .actions .btn {
@@ -692,7 +733,7 @@
 
       .work-hero {
         display: grid;
-        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        grid-template-columns: minmax(0, 1fr);
         gap: 20px;
         margin-bottom: 12px;
       }
@@ -774,6 +815,7 @@
         display: flex;
         gap: 8px;
         flex-wrap: wrap;
+        justify-content: flex-end;
       }
 
       .work-actions .btn {
@@ -1200,6 +1242,7 @@
         display: flex;
         gap: 8px;
         flex-wrap: wrap;
+        justify-content: flex-end;
       }
 
       .bill-actions .btn {
@@ -1296,7 +1339,10 @@
         .filter-bar {
           align-items: stretch;
         }
-        .order-card {
+        .order-header {
+          grid-template-columns: 1fr;
+        }
+        .order-body {
           grid-template-columns: 1fr;
         }
         .detail-grid {
@@ -1339,9 +1385,9 @@
     <main class="shell">
       <header class="topbar">
         <div class="brand">
-          <div class="brand-mark">SO</div>
+          <div class="brand-mark">CIIC</div>
           <div>
-            <h1>共享做单平台</h1>
+            <h1>招聘协同平台</h1>
             <div class="pill">前端演示</div>
           </div>
         </div>
@@ -1349,7 +1395,7 @@
           <div class="view-switch">
             <button class="switch-btn active" data-view-target="market">接单中心</button>
             <button class="switch-btn" data-view-target="work">
-              我的做单
+              我的接单
               <span class="switch-badge" id="workCountBadge">0</span>
             </button>
             <button class="switch-btn" data-view-target="post">
@@ -1366,39 +1412,6 @@
       </header>
 
       <div class="view-panel active" data-view="market">
-        <section class="hero">
-          <div class="hero-card">
-            <h2>岗位共享、协作做单、账单结算一屏掌控</h2>
-            <p>聚合跨分支协作岗位，实时追踪领取进度、推荐简历与分成账单。</p>
-            <div class="hero-actions">
-              <button class="btn primary">发起共享岗位</button>
-              <button class="btn ghost">查看接单规则</button>
-            </div>
-          </div>
-          <div class="stats-grid">
-            <div class="stat-card">
-              <div class="stat-value" id="stat-total">23</div>
-              <div class="stat-label">共享岗位总数</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value" id="stat-available">0</div>
-              <div class="stat-label">当前可领取</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value" id="stat-claimed">0</div>
-              <div class="stat-label">已被领取</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value" id="stat-expiring">0</div>
-              <div class="stat-label">即将到期</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value" id="stat-billed">0</div>
-              <div class="stat-label">已生成账单</div>
-            </div>
-          </div>
-        </section>
-
         <section class="filters">
           <div class="search-box wide">
             <input id="searchInput" type="text" placeholder="搜索岗位名称/编号/城市/分公司" />
@@ -1431,12 +1444,8 @@
         </section>
         <section class="filter-bar">
           <div class="chip-group" id="statusChips">
-            <button class="chip active" data-status="all">全部</button>
-            <button class="chip" data-status="available">可领取</button>
-            <button class="chip" data-status="claimed">已领取</button>
-            <button class="chip" data-status="full">已领满</button>
+            <button class="chip active" data-status="available">可领取</button>
             <button class="chip" data-status="expiring">即将到期</button>
-            <button class="chip" data-status="ended">已结束</button>
           </div>
           <div class="filter-actions">
             <div class="select-box">
@@ -1467,40 +1476,15 @@
       </div>
 
       <div class="view-panel" data-view="work">
-        <section class="work-hero">
-          <div class="hero-card">
-            <h2>我的做单进度总览</h2>
-            <div class="hero-actions">
-              <button class="btn ghost" data-view-target="market">返回接单中心</button>
-            </div>
-          </div>
-          <div class="stats-grid">
-            <div class="stat-card">
-              <div class="stat-value" id="stat-my-total">0</div>
-              <div class="stat-label">我领取的单</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value" id="stat-my-active">0</div>
-              <div class="stat-label">进行中</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value" id="stat-my-onboard">0</div>
-              <div class="stat-label">已入职</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value" id="stat-my-pending">0</div>
-              <div class="stat-label">待确认账单</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value" id="stat-my-confirmed">0</div>
-              <div class="stat-label">已确认账单</div>
-            </div>
+        <section class="filters">
+          <div class="search-box wide">
+            <input id="workSearchInput" type="text" placeholder="搜索岗位名称/编号/分公司" />
           </div>
         </section>
 
         <section class="board">
           <div class="board-header">
-            <h3>我的做单列表</h3>
+            <h3>我的接单列表</h3>
             <span id="workBoardCount">0 条</span>
           </div>
           <div class="work-orders" id="workOrderList"></div>
@@ -1509,38 +1493,9 @@
       </div>
 
       <div class="view-panel" data-view="post">
-        <section class="work-hero">
-          <div class="hero-card">
-            <h2>我的发单简历回收与标记</h2>
-            <div class="hero-actions">
-              <button class="btn ghost" data-view-target="market">返回接单中心</button>
-            </div>
-          </div>
-          <div class="stats-grid">
-            <div class="stat-card">
-              <div class="stat-value" id="stat-post-total">0</div>
-              <div class="stat-label">我发布的单</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value" id="stat-post-claimed">0</div>
-              <div class="stat-label">被领取</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value" id="stat-post-resume">0</div>
-              <div class="stat-label">收到简历</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value" id="stat-post-pending">0</div>
-              <div class="stat-label">待推进</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value" id="stat-post-bill-pending">0</div>
-              <div class="stat-label">待确认账单</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value" id="stat-post-bill-confirmed">0</div>
-              <div class="stat-label">已确认账单</div>
-            </div>
+        <section class="filters">
+          <div class="search-box wide">
+            <input id="postSearchInput" type="text" placeholder="搜索岗位名称/编号/分公司" />
           </div>
         </section>
 
@@ -1555,30 +1510,6 @@
       </div>
 
       <div class="view-panel" data-view="billing">
-        <section class="work-hero">
-          <div class="hero-card">
-            <h2>账单管理与结算进度</h2>
-            <p>集中查看分成账单状态，支持筛选、追踪与批量导出。</p>
-            <div class="hero-actions">
-              <button class="btn ghost" data-view-target="market">返回接单中心</button>
-            </div>
-          </div>
-          <div class="stats-grid">
-            <div class="stat-card">
-              <div class="stat-value" id="stat-bill-total">0</div>
-              <div class="stat-label">账单总数</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value" id="stat-bill-pending">0</div>
-              <div class="stat-label">待确认</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value" id="stat-bill-confirmed">0</div>
-              <div class="stat-label">已确认</div>
-            </div>
-          </div>
-        </section>
-
         <section class="filters bill-filters">
           <div class="search-box wide">
             <input id="billSearchInput" type="text" placeholder="搜索账单编号/岗位/分公司" />
@@ -1885,6 +1816,29 @@
         return `${names[0]} +${names.length - 1}`;
       }
 
+      function matchesSearchTerm(order, term) {
+        if (!term) return true;
+        const searchable = `${order.title} ${order.location} ${order.companyName} ${order.id} ${order.dept}`.toLowerCase();
+        return searchable.includes(term);
+      }
+
+      function getReceiverPartner(partners) {
+        if (!Array.isArray(partners) || !partners.length) return null;
+        return partners.find((partner) => partner.role === "协作方") || partners[partners.length - 1];
+      }
+
+      function formatReceiverRatio(partners) {
+        const receiver = getReceiverPartner(partners);
+        if (!receiver || !Number.isFinite(receiver.ratio)) return "-";
+        return `一个月薪资的${receiver.ratio}%比例`;
+      }
+
+      function formatReceiverRatioSummary(partners) {
+        const ratioText = formatReceiverRatio(partners);
+        if (ratioText === "-") return "-";
+        return `接单人: ${ratioText}`;
+      }
+
       function buildPipeline(progressIndex) {
         return pipelineStages.map((stage, index) => {
           let status = "pending";
@@ -2038,24 +1992,19 @@
       function getShareBadge(order) {
         const { collaboration } = order;
         if (collaboration.mode === "ratio") {
-          return `比例 ${collaboration.ratioLabel}`;
+          return formatReceiverRatio(collaboration.partners);
         }
         return `固定 ${formatAmount(collaboration.total)}`;
       }
 
       function renderSplitList(partners) {
+        const ratioText = formatReceiverRatio(partners);
         return `
           <div class="split-list">
-            ${partners
-              .map(
-                (partner) => `
-              <div class="split-item">
-                <span>${partner.name}</span>
-                <strong>${partner.ratio}%</strong>
-              </div>
-            `
-              )
-              .join("")}
+            <div class="split-item">
+              <span>接单人</span>
+              <strong>${ratioText}</strong>
+            </div>
           </div>
         `;
       }
@@ -2203,18 +2152,16 @@
 
       function renderRatioBreakdown(order, totalAmount) {
         if (!totalAmount) return "";
-        const splits = order.collaboration.partners.map((partner) => {
-          const amount = Math.round((totalAmount * partner.ratio) / 100);
-          return `
-            <div class="split-item">
-              <span>${partner.name}</span>
-              <strong>${partner.ratio}% · ${formatAmount(amount)}</strong>
-            </div>
-          `;
-        });
+        const receiver = getReceiverPartner(order.collaboration.partners);
+        if (!receiver || !Number.isFinite(receiver.ratio)) return "";
+        const ratioText = formatReceiverRatio(order.collaboration.partners);
+        const amount = Math.round((totalAmount * receiver.ratio) / 100);
         return `
           <div class="split-list">
-            ${splits.join("")}
+            <div class="split-item">
+              <span>接单人</span>
+              <strong>${ratioText} · ${formatAmount(amount)}</strong>
+            </div>
           </div>
         `;
       }
@@ -2362,7 +2309,7 @@
       const filters = {
         search: "",
         company: "all",
-        status: "all",
+        status: "available",
         mode: "all",
         level: "all",
         validity: "all",
@@ -2374,6 +2321,12 @@
         role: "all",
         mode: "all",
         time: "all"
+      };
+      const workFilters = {
+        search: ""
+      };
+      const postFilters = {
+        search: ""
       };
       const paginationState = {
         page: 1,
@@ -2433,6 +2386,8 @@
       const validitySelect = document.getElementById("validitySelect");
       const sortSelect = document.getElementById("sortSelect");
       const billSearchInput = document.getElementById("billSearchInput");
+      const workSearchInput = document.getElementById("workSearchInput");
+      const postSearchInput = document.getElementById("postSearchInput");
       const billStatusSelect = document.getElementById("billStatusSelect");
       const billRoleSelect = document.getElementById("billRoleSelect");
       const billModeSelect = document.getElementById("billModeSelect");
@@ -2442,6 +2397,7 @@
       let activeOrderId = null;
 
       function renderStats() {
+        if (!statTotal) return;
         const total = orders.length;
         const available = orders.filter((order) => order.status === "available").length;
         const claimed = orders.filter((order) => order.status === "claimed").length;
@@ -2547,7 +2503,7 @@
         const collaboration = order.collaboration;
         const partnerSummary = formatPartnerSummary(collaboration.partners);
         const shareModeLabel = collaboration.label;
-        const shareBreakdownLabel = collaboration.mode === "ratio" ? "比例拆分" : "节点付款";
+        const shareBreakdownLabel = collaboration.mode === "ratio" ? "接单人比例" : "节点付款";
         const shareBreakdownHtml =
           collaboration.mode === "ratio"
             ? renderSplitList(collaboration.partners)
@@ -2566,7 +2522,7 @@
         `;
         const workButton =
           order.claimerId === currentUser.id
-            ? `<button class="btn ghost" data-action="go-work" data-id="${order.id}">进入做单</button>`
+            ? `<button class="btn ghost" data-action="go-work" data-id="${order.id}">进入接单</button>`
             : "";
         const billCounts = getBillCounts(order);
         const primaryBill = getPrimaryBill(order);
@@ -2728,7 +2684,7 @@
             `
             : `
               <div class="detail-card">
-                <h4>比例拆分</h4>
+                <h4>接单人比例</h4>
                 ${renderRatioBreakdown(order, bill.amount)}
               </div>
               <div class="detail-card">
@@ -2785,12 +2741,10 @@
           const limit = Number(filters.validity);
           if (Number.isFinite(limit) && order.daysLeft > limit) return false;
         }
+        if (["claimed", "full", "ended"].includes(order.status)) return false;
         if (filters.status === "expiring" && (order.daysLeft <= 0 || order.daysLeft > 2))
           return false;
-        if (
-          ["available", "claimed", "full", "ended"].includes(filters.status) &&
-          order.status !== filters.status
-        )
+        if (["available"].includes(filters.status) && order.status !== filters.status)
           return false;
         return true;
       }
@@ -2855,53 +2809,21 @@
             const { label: actionLabel, className: actionClass } = getClaimState(order);
             const expiringTag =
               order.daysLeft > 0 && order.daysLeft <= 2 ? `<span class="tag alert">即将到期</span>` : "";
-            const partnerSummary = formatPartnerShort(order.collaboration.partners);
             const shareBadge = getShareBadge(order);
-            const billSummary = getBillStatusSummary(order);
             const primaryBill = getPrimaryBill(order);
             return `
             <article class="order-card">
-              <div class="order-main">
-                <div class="company-line">
-                  <span class="company-dot" style="background:${order.color}"></span>
-                  <span>${order.companyName}</span>
-                  <span>· ${order.id}</span>
-                </div>
-                <h4>${order.title}</h4>
-                <div class="meta-row">
-                  <span class="tag">${order.location}</span>
-                  <span class="tag">${order.level}</span>
-                  <span class="tag">${order.salary}</span>
-                  <span class="tag">${order.dept}</span>
-                  <span class="tag">${order.headcount}人</span>
-                  <span class="tag">${order.priority}优先</span>
-                  <span class="tag">${order.collaboration.label}</span>
-                  <span class="tag ${billSummary.className}">账单:${billSummary.label}</span>
-                  ${expiringTag}
-                </div>
-                <div class="order-sub">
-                  <span>标签: ${order.tags.join(" / ")}</span>
-                  <span>协作: ${partnerSummary}</span>
-                  <span>接单进度: ${order.currentAccept}/${order.maxAccept}</span>
-                  <span>结算节点: ${order.settlementNode}</span>
-                  <span>有效期: ${formatDateRange(order.validFrom, order.validUntil)}</span>
-                </div>
-              </div>
-              <div class="order-side">
-                <div class="side-top">
-                  <div class="status-pill ${order.status}">
-                    ${statusLabel}
+              <div class="order-header">
+                <div class="order-title-line">
+                  <div class="company-line">
+                    <span class="company-dot" style="background:${order.color}"></span>
+                    <span>${order.companyName}</span>
+                    <span>· ${order.id}</span>
                   </div>
-                  <div class="ratio-card">分成: ${shareBadge}</div>
+                  <h4 class="order-title">${order.title}</h4>
                 </div>
-                <div class="side-meta">
-                  <span>领取人: ${order.claimerName || "未领取"}</span>
-                  <span>领取时间: ${formatClaimTime(order.claimTime)}</span>
-                </div>
+                <div class="ratio-card">${shareBadge}</div>
                 <div class="actions">
-                  <button class="btn ${actionClass}" data-action="claim" data-id="${order.id}">
-                    ${actionLabel}
-                  </button>
                   <button class="btn ghost" data-action="detail" data-id="${order.id}">
                     查看详情
                   </button>
@@ -2912,6 +2834,35 @@
                          </button>`
                       : ""
                   }
+                  <button class="btn ${actionClass} claim-btn" data-action="claim" data-id="${order.id}">
+                    ${actionLabel}
+                  </button>
+                </div>
+              </div>
+              <div class="order-body">
+                <div class="order-main">
+                <div class="meta-row">
+                  <span class="tag">${order.location}</span>
+                  <span class="tag">${order.level}</span>
+                  <span class="tag">${order.salary}</span>
+                  <span class="tag">${order.dept}</span>
+                  <span class="tag">${order.headcount}人</span>
+                  <span class="tag">${order.priority}优先</span>
+                  <span class="tag">${order.collaboration.label}</span>
+                  ${expiringTag}
+                </div>
+                <div class="order-sub">
+                  <span>标签: ${order.tags.join(" / ")}</span>
+                  <span>当前已接单人数: ${order.currentAccept} 人</span>
+                  <span>结算节点: ${order.settlementNode}</span>
+                  <span>发布时间: ${formatDate(order.publishedAt)}</span>
+                  <span>有效期: ${formatDateRange(order.validFrom, order.validUntil)}</span>
+                </div>
+                </div>
+                <div class="order-side">
+                <div class="status-pill ${order.status}">
+                  ${statusLabel}
+                </div>
                 </div>
               </div>
             </article>
@@ -2926,6 +2877,7 @@
       }
 
       function renderWorkStats(myOrders) {
+        if (!statMyTotal) return;
         const total = myOrders.length;
         const completed = myOrders.filter(
           (order) => order.progressIndex >= pipelineStages.length - 1
@@ -2952,25 +2904,32 @@
         const myOrders = getMyOrders();
         renderWorkStats(myOrders);
         workCountBadge.textContent = myOrders.length;
-        workBoardCount.textContent = `${myOrders.length} 条`;
-        if (!myOrders.length) {
+        const workSearchTerm = workFilters.search.trim().toLowerCase();
+        const filteredOrders = workSearchTerm
+          ? myOrders.filter((order) => matchesSearchTerm(order, workSearchTerm))
+          : myOrders;
+        workBoardCount.textContent = `${filteredOrders.length} 条`;
+        if (!filteredOrders.length) {
           workOrderList.innerHTML = "";
+          workEmpty.textContent = workSearchTerm
+            ? "没有匹配的接单，尝试调整搜索条件。"
+            : "你还没有领取订单，先去接单中心领取吧。";
           workEmpty.classList.remove("hidden");
           return;
         }
         workEmpty.classList.add("hidden");
-        workOrderList.innerHTML = myOrders
+        workOrderList.innerHTML = filteredOrders
           .map((order) => {
             const shareModeLabel = order.collaboration.label;
             const shareSummary =
               order.collaboration.mode === "ratio"
-                ? order.collaboration.ratioSummary
+                ? formatReceiverRatioSummary(order.collaboration.partners)
                 : `${formatAmount(order.collaboration.total)} · ${order.collaboration.milestones.length} 节点`;
             const splitOrMilestone =
               order.collaboration.mode === "ratio"
                 ? renderSplitList(order.collaboration.partners)
                 : renderMilestoneList(order.collaboration.milestones);
-            const breakdownLabel = order.collaboration.mode === "ratio" ? "比例拆分" : "节点付款";
+            const breakdownLabel = order.collaboration.mode === "ratio" ? "接单人比例" : "节点付款";
             const stageLabel = pipelineStages[order.progressIndex] || "-";
             const billSummary = getBillStatusSummary(order);
             const billCounts = getBillCounts(order);
@@ -3125,19 +3084,26 @@
         const postedOrders = getPostedOrders();
         renderPostStats(postedOrders);
         postCountBadge.textContent = postedOrders.length;
-        postBoardCount.textContent = `${postedOrders.length} 条`;
-        if (!postedOrders.length) {
+        const postSearchTerm = postFilters.search.trim().toLowerCase();
+        const filteredOrders = postSearchTerm
+          ? postedOrders.filter((order) => matchesSearchTerm(order, postSearchTerm))
+          : postedOrders;
+        postBoardCount.textContent = `${filteredOrders.length} 条`;
+        if (!filteredOrders.length) {
           postOrderList.innerHTML = "";
+          postEmpty.textContent = postSearchTerm
+            ? "没有匹配的发单，尝试调整搜索条件。"
+            : "暂无被接单的发单，等协作分公司领取。";
           postEmpty.classList.remove("hidden");
           return;
         }
         postEmpty.classList.add("hidden");
-        postOrderList.innerHTML = postedOrders
+        postOrderList.innerHTML = filteredOrders
           .map((order) => {
             const shareModeLabel = order.collaboration.label;
             const shareSummary =
               order.collaboration.mode === "ratio"
-                ? order.collaboration.ratioSummary
+                ? formatReceiverRatioSummary(order.collaboration.partners)
                 : `${formatAmount(order.collaboration.total)} · ${order.collaboration.milestones.length} 节点`;
             const partnerChips = order.collaboration.partners
               .map(
@@ -3583,6 +3549,22 @@
         }
       }
 
+      function initWorkFilters() {
+        if (!workSearchInput) return;
+        workSearchInput.addEventListener("input", (event) => {
+          workFilters.search = event.target.value;
+          renderWorkOrders();
+        });
+      }
+
+      function initPostFilters() {
+        if (!postSearchInput) return;
+        postSearchInput.addEventListener("input", (event) => {
+          postFilters.search = event.target.value;
+          renderPostedOrders();
+        });
+      }
+
       function initBillFilters() {
         if (!billSearchInput) return;
         billSearchInput.addEventListener("input", (event) => {
@@ -3650,6 +3632,8 @@
         }
       });
       initFilters();
+      initWorkFilters();
+      initPostFilters();
       initBillFilters();
       initViewSwitch();
       renderStats();
