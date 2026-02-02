@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>共享接单中心 - 前端演示</title>
+    <title>共享做单平台 - 前端演示</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,19 +13,24 @@
     <style>
       :root {
         color-scheme: light;
-        --bg-1: #f6efe6;
-        --bg-2: #fbead4;
-        --ink: #1b1a16;
-        --muted: #5d564f;
-        --accent: #e4701d;
-        --accent-2: #1c9aa9;
-        --accent-3: #2e5bff;
-        --card: rgba(255, 255, 255, 0.88);
-        --glass: rgba(255, 255, 255, 0.52);
-        --shadow: 0 18px 40px rgba(19, 14, 9, 0.14);
+        --bg-1: #f4efe7;
+        --bg-2: #f4dcc4;
+        --bg-3: #f7f2ea;
+        --ink: #1a1714;
+        --muted: #5c544d;
+        --accent: #e0681a;
+        --accent-2: #1a8f9c;
+        --accent-3: #2b4fe0;
+        --card: rgba(255, 255, 255, 0.92);
+        --glass: rgba(255, 255, 255, 0.68);
+        --line: rgba(27, 26, 22, 0.12);
+        --shadow: 0 20px 44px rgba(19, 14, 9, 0.16);
+        --shadow-soft: 0 10px 22px rgba(19, 14, 9, 0.1);
+        --shadow-hard: 0 26px 60px rgba(19, 14, 9, 0.2);
         --radius-lg: 28px;
         --radius-md: 18px;
         --radius-sm: 12px;
+        --radius-xl: 34px;
       }
 
       * {
@@ -35,9 +40,10 @@
       body {
         margin: 0;
         font-family: "Sora", "Noto Sans SC", "PingFang SC", sans-serif;
-        background: radial-gradient(circle at top left, #fff4dd 0%, transparent 48%),
-          radial-gradient(circle at 12% 65%, #f7d7b5 0%, transparent 54%),
-          linear-gradient(135deg, var(--bg-1), var(--bg-2));
+        background: radial-gradient(circle at 12% 18%, rgba(255, 236, 214, 0.9) 0%, transparent 46%),
+          radial-gradient(circle at 80% -10%, rgba(26, 143, 156, 0.22) 0%, transparent 45%),
+          radial-gradient(circle at 8% 85%, rgba(224, 104, 26, 0.22) 0%, transparent 52%),
+          linear-gradient(135deg, var(--bg-3), var(--bg-2));
         color: var(--ink);
         min-height: 100vh;
         position: relative;
@@ -54,13 +60,14 @@
         inset: 0;
         background: repeating-linear-gradient(
           120deg,
-          rgba(255, 255, 255, 0.25),
-          rgba(255, 255, 255, 0.25) 12px,
-          rgba(255, 255, 255, 0) 12px,
-          rgba(255, 255, 255, 0) 24px
+          rgba(255, 255, 255, 0.2),
+          rgba(255, 255, 255, 0.2) 10px,
+          rgba(255, 255, 255, 0) 10px,
+          rgba(255, 255, 255, 0) 22px
         );
-        opacity: 0.25;
+        opacity: 0.2;
         pointer-events: none;
+        mix-blend-mode: soft-light;
       }
 
       .orb {
@@ -92,7 +99,7 @@
       main.shell {
         width: min(1200px, 92vw);
         margin: 0 auto;
-        padding: 32px 0 70px;
+        padding: 26px 0 72px;
         position: relative;
         z-index: 1;
       }
@@ -102,7 +109,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 24px;
-        margin-bottom: 22px;
+        margin-bottom: 18px;
         flex-wrap: wrap;
       }
 
@@ -113,15 +120,16 @@
       }
 
       .brand-mark {
-        width: 44px;
-        height: 44px;
-        border-radius: 16px;
+        width: 48px;
+        height: 48px;
+        border-radius: 18px;
         background: linear-gradient(140deg, var(--accent), #ffb46b);
         display: grid;
         place-items: center;
         font-weight: 700;
         color: #1b1207;
         box-shadow: var(--shadow);
+        border: 1px solid rgba(255, 255, 255, 0.6);
       }
 
       .brand h1 {
@@ -134,6 +142,7 @@
         padding: 4px 10px;
         border-radius: 999px;
         background: rgba(27, 26, 22, 0.08);
+        border: 1px solid rgba(27, 26, 22, 0.08);
         font-size: 11px;
         letter-spacing: 0.04em;
         text-transform: uppercase;
@@ -154,7 +163,8 @@
         padding: 4px;
         border-radius: 999px;
         background: var(--glass);
-        border: 1px solid rgba(27, 26, 22, 0.12);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-soft);
       }
 
       .switch-btn {
@@ -169,12 +179,18 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
+        transition: all 0.2s ease;
       }
 
       .switch-btn.active {
         background: var(--accent-2);
         color: #fff;
         box-shadow: 0 10px 18px rgba(28, 154, 169, 0.25);
+      }
+
+      .switch-btn:not(.active):hover {
+        background: rgba(27, 26, 22, 0.08);
+        color: var(--ink);
       }
 
       .switch-badge {
@@ -194,29 +210,44 @@
         display: grid;
         grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
         gap: 20px;
-        margin-bottom: 20px;
+        margin-bottom: 12px;
       }
 
       .hero-card {
         background: var(--card);
         border-radius: var(--radius-lg);
-        padding: 22px;
-        box-shadow: var(--shadow);
+        padding: 16px;
+        box-shadow: var(--shadow-hard);
         backdrop-filter: blur(8px);
+        border: 1px solid var(--line);
+        position: relative;
+        overflow: hidden;
         animation: fadeUp 0.6s ease forwards;
+      }
+
+      .hero-card::after {
+        content: "";
+        position: absolute;
+        top: -40%;
+        right: -20%;
+        width: 220px;
+        height: 220px;
+        background: radial-gradient(circle, rgba(26, 143, 156, 0.18), transparent 70%);
+        pointer-events: none;
       }
 
       .hero-card h2 {
         font-size: clamp(24px, 3.4vw, 34px);
-        margin: 6px 0 10px;
+        margin: 4px 0 8px;
         letter-spacing: -0.03em;
+        line-height: 1.2;
       }
 
       .hero-card p {
         color: var(--muted);
         font-size: 14px;
         line-height: 1.6;
-        margin: 0 0 14px;
+        margin: 0 0 10px;
       }
 
       .hero-actions {
@@ -237,7 +268,7 @@
         font-weight: 600;
         border-radius: 999px;
         padding: 10px 18px;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
       }
 
       .btn.primary {
@@ -248,7 +279,26 @@
 
       .btn.ghost {
         background: rgba(27, 26, 22, 0.08);
+        border: 1px solid rgba(27, 26, 22, 0.08);
         color: var(--ink);
+      }
+
+      .btn:hover:not(.disabled) {
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .btn.primary:hover:not(.disabled) {
+        box-shadow: 0 16px 30px rgba(228, 112, 29, 0.35);
+      }
+
+      .btn.ghost:hover:not(.disabled) {
+        background: rgba(27, 26, 22, 0.12);
+      }
+
+      .btn:focus-visible {
+        outline: 2px solid rgba(26, 143, 156, 0.5);
+        outline-offset: 2px;
       }
 
       .btn:active {
@@ -257,7 +307,7 @@
 
       .stats-grid {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
         gap: 12px;
         animation: fadeUp 0.6s ease forwards;
         animation-delay: 0.1s;
@@ -271,7 +321,14 @@
         display: grid;
         gap: 6px;
         backdrop-filter: blur(10px);
-        border: 1px solid rgba(27, 26, 22, 0.08);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-soft);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
       }
 
       .stat-value {
@@ -288,9 +345,9 @@
 
       .filters {
         display: grid;
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.7fr) minmax(0, 1fr);
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
         gap: 12px;
-        margin-bottom: 16px;
+        margin-bottom: 12px;
       }
 
       .search-box,
@@ -299,8 +356,20 @@
         background: var(--card);
         border-radius: var(--radius-md);
         padding: 10px 12px;
-        box-shadow: var(--shadow);
+        box-shadow: var(--shadow-soft);
         backdrop-filter: blur(8px);
+        border: 1px solid var(--line);
+        transition: box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+
+      .search-box:focus-within,
+      .select-box:focus-within {
+        border-color: rgba(26, 143, 156, 0.5);
+        box-shadow: 0 14px 30px rgba(26, 143, 156, 0.18);
+      }
+
+      .search-box.wide {
+        grid-column: span 2;
       }
 
       .search-box input,
@@ -314,10 +383,39 @@
         outline: none;
       }
 
+      .search-box input::placeholder {
+        color: rgba(27, 26, 22, 0.45);
+      }
+
       .chip-group {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
+      }
+
+      .filter-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+
+      .filter-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .filter-actions .btn {
+        padding: 8px 14px;
+        font-size: 12px;
+      }
+
+      .filter-actions .select-box {
+        min-width: 140px;
       }
 
       .chip {
@@ -328,12 +426,17 @@
         font-size: 11px;
         cursor: pointer;
         font-weight: 600;
+        transition: all 0.2s ease;
       }
 
       .chip.active {
         background: var(--accent-2);
         color: white;
         border-color: transparent;
+      }
+
+      .chip:hover:not(.active) {
+        background: rgba(27, 26, 22, 0.08);
       }
 
       .board {
@@ -345,6 +448,8 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        padding-bottom: 6px;
+        border-bottom: 1px solid rgba(27, 26, 22, 0.08);
       }
 
       .board-header h3 {
@@ -371,12 +476,19 @@
         grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.9fr);
         gap: 14px;
         align-items: center;
-        box-shadow: var(--shadow);
+        box-shadow: var(--shadow-soft);
         backdrop-filter: blur(10px);
-        border: 1px solid rgba(27, 26, 22, 0.06);
+        border: 1px solid rgba(27, 26, 22, 0.08);
         animation: fadeUp 0.45s ease forwards;
         opacity: 0;
         transform: translateY(12px);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+
+      .order-card:hover {
+        transform: translateY(0);
+        box-shadow: var(--shadow);
+        border-color: rgba(26, 143, 156, 0.18);
       }
 
       .order-main h4 {
@@ -415,11 +527,32 @@
         border-radius: 999px;
         background: rgba(27, 26, 22, 0.08);
         font-size: 11px;
+        border: 1px solid rgba(27, 26, 22, 0.08);
       }
 
       .tag.alert {
         background: rgba(228, 112, 29, 0.2);
         color: #7c3a0a;
+      }
+
+      .tag.success {
+        background: rgba(34, 197, 94, 0.18);
+        color: #166534;
+      }
+
+      .tag.info {
+        background: rgba(37, 99, 235, 0.16);
+        color: #1e3a8a;
+      }
+
+      .tag.warn {
+        background: rgba(245, 158, 11, 0.2);
+        color: #92400e;
+      }
+
+      .tag.muted {
+        background: rgba(27, 26, 22, 0.14);
+        color: var(--muted);
       }
 
       .order-sub {
@@ -460,16 +593,33 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
+        box-shadow: inset 0 0 0 1px rgba(27, 26, 22, 0.04);
       }
 
       .status-pill.available {
-        background: rgba(28, 154, 169, 0.18);
-        color: #0c5861;
+        background: rgba(34, 197, 94, 0.2);
+        color: #166534;
       }
 
       .status-pill.claimed {
-        background: rgba(228, 112, 29, 0.2);
-        color: #7c3a0a;
+        background: rgba(37, 99, 235, 0.18);
+        color: #1e3a8a;
+      }
+
+      .status-pill.full,
+      .status-pill.pending {
+        background: rgba(245, 158, 11, 0.2);
+        color: #92400e;
+      }
+
+      .status-pill.ended {
+        background: rgba(27, 26, 22, 0.14);
+        color: var(--muted);
+      }
+
+      .status-pill.confirmed {
+        background: rgba(34, 197, 94, 0.2);
+        color: #166534;
       }
 
       .ratio-card {
@@ -477,6 +627,7 @@
         padding: 6px 10px;
         border-radius: var(--radius-sm);
         font-size: 12px;
+        border: 1px solid rgba(27, 26, 22, 0.08);
       }
 
       .actions {
@@ -543,7 +694,7 @@
         display: grid;
         grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
         gap: 20px;
-        margin-bottom: 20px;
+        margin-bottom: 12px;
       }
 
       .work-hero .stats-grid {
@@ -560,10 +711,17 @@
         background: var(--card);
         border-radius: var(--radius-lg);
         padding: 18px;
-        box-shadow: var(--shadow);
-        border: 1px solid rgba(27, 26, 22, 0.06);
+        box-shadow: var(--shadow-soft);
+        border: 1px solid rgba(27, 26, 22, 0.08);
         display: grid;
         gap: 14px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+
+      .work-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+        border-color: rgba(26, 143, 156, 0.18);
       }
 
       .work-head {
@@ -594,7 +752,7 @@
       }
 
       .work-block {
-        background: rgba(255, 255, 255, 0.78);
+        background: rgba(255, 255, 255, 0.86);
         border-radius: var(--radius-sm);
         padding: 12px;
         border: 1px solid rgba(27, 26, 22, 0.08);
@@ -612,6 +770,17 @@
         color: var(--muted);
       }
 
+      .work-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .work-actions .btn {
+        padding: 6px 12px;
+        font-size: 11px;
+      }
+
       .resume-list {
         display: grid;
         gap: 8px;
@@ -624,7 +793,8 @@
         gap: 12px;
         padding: 8px 10px;
         border-radius: 12px;
-        background: rgba(27, 26, 22, 0.06);
+        background: rgba(27, 26, 22, 0.05);
+        border: 1px solid rgba(27, 26, 22, 0.08);
       }
 
       .resume-title {
@@ -651,7 +821,7 @@
 
       .resume-select {
         border: 1px solid rgba(27, 26, 22, 0.12);
-        background: rgba(255, 255, 255, 0.8);
+        background: rgba(255, 255, 255, 0.9);
         border-radius: 999px;
         font-size: 11px;
         padding: 4px 8px;
@@ -708,6 +878,7 @@
         padding: 4px 8px;
         border-radius: 999px;
         background: rgba(27, 26, 22, 0.08);
+        border: 1px solid rgba(27, 26, 22, 0.08);
       }
 
       .share-mode {
@@ -741,9 +912,10 @@
         align-items: center;
         justify-content: space-between;
         gap: 8px;
-        background: rgba(27, 26, 22, 0.06);
+        background: rgba(27, 26, 22, 0.05);
         border-radius: 10px;
         padding: 6px 8px;
+        border: 1px solid rgba(27, 26, 22, 0.08);
       }
 
       .milestone-status {
@@ -817,7 +989,7 @@
       .drawer-panel {
         width: min(520px, 92vw);
         height: 100%;
-        background: var(--card);
+        background: rgba(255, 255, 255, 0.95);
         border-left: 1px solid rgba(27, 26, 22, 0.12);
         padding: 22px;
         display: grid;
@@ -825,7 +997,7 @@
         overflow-y: auto;
         transform: translateX(24px);
         transition: transform 0.3s ease;
-        box-shadow: -24px 0 50px rgba(19, 14, 9, 0.2);
+        box-shadow: -24px 0 50px rgba(19, 14, 9, 0.25);
       }
 
       .drawer.open .drawer-panel {
@@ -865,11 +1037,15 @@
       }
 
       .detail-card {
-        background: rgba(255, 255, 255, 0.78);
+        background: rgba(255, 255, 255, 0.9);
         border-radius: var(--radius-sm);
         padding: 14px;
         border: 1px solid rgba(27, 26, 22, 0.08);
         box-shadow: 0 12px 24px rgba(19, 14, 9, 0.08);
+      }
+
+      .detail-card.full {
+        grid-column: 1 / -1;
       }
 
       .detail-card h4 {
@@ -918,6 +1094,7 @@
         font-weight: 600;
         background: rgba(28, 154, 169, 0.16);
         color: #0c5861;
+        border: 1px solid rgba(28, 154, 169, 0.15);
       }
 
       .badge.urgent {
@@ -960,6 +1137,125 @@
         color: var(--muted);
       }
 
+      .bill-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .bill-card {
+        background: var(--card);
+        border-radius: var(--radius-md);
+        padding: 14px 16px;
+        display: grid;
+        gap: 10px;
+        box-shadow: var(--shadow-soft);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(27, 26, 22, 0.08);
+        animation: fadeUp 0.4s ease forwards;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+
+      .bill-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+        border-color: rgba(26, 143, 156, 0.18);
+      }
+
+      .bill-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .bill-title {
+        margin: 4px 0 0;
+        font-size: 16px;
+      }
+
+      .bill-meta {
+        font-size: 12px;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+      }
+
+      .bill-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .bill-amount {
+        font-size: 18px;
+        font-weight: 700;
+        color: #0c5861;
+      }
+
+      .bill-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .bill-actions .btn {
+        padding: 6px 12px;
+        font-size: 11px;
+      }
+
+      .bill-node-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .bill-node {
+        background: rgba(27, 26, 22, 0.04);
+        border-radius: 12px;
+        padding: 10px 12px;
+        border: 1px solid rgba(27, 26, 22, 0.08);
+        display: grid;
+        gap: 8px;
+      }
+
+      .bill-node-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .bill-node-meta {
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .candidate-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .candidate-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(27, 26, 22, 0.08);
+        font-size: 11px;
+        border: 1px solid rgba(27, 26, 22, 0.08);
+      }
+
+      .candidate-chip .resume-status {
+        padding: 2px 6px;
+        font-size: 10px;
+      }
+
       @keyframes fadeUp {
         from {
           opacity: 0;
@@ -994,6 +1290,12 @@
         .filters {
           grid-template-columns: 1fr;
         }
+        .search-box.wide {
+          grid-column: auto;
+        }
+        .filter-bar {
+          align-items: stretch;
+        }
         .order-card {
           grid-template-columns: 1fr;
         }
@@ -1007,6 +1309,28 @@
           width: 100%;
         }
       }
+
+      @media (max-width: 640px) {
+        header.topbar {
+          gap: 14px;
+        }
+
+        .view-switch {
+          width: 100%;
+          justify-content: space-between;
+          flex-wrap: wrap;
+        }
+
+        .hero-card {
+          padding: 14px;
+        }
+
+        .board-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 6px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1017,8 +1341,8 @@
         <div class="brand">
           <div class="brand-mark">SO</div>
           <div>
-            <h1>共享接单中心</h1>
-            <div class="pill">demo only</div>
+            <h1>共享做单平台</h1>
+            <div class="pill">前端演示</div>
           </div>
         </div>
         <div class="topbar-actions">
@@ -1032,6 +1356,10 @@
               我的发单
               <span class="switch-badge" id="postCountBadge">0</span>
             </button>
+            <button class="switch-btn" data-view-target="billing">
+              账单管理
+              <span class="switch-badge" id="billCountBadge">0</span>
+            </button>
           </div>
           <div class="pill">当前用户: 周予</div>
         </div>
@@ -1040,12 +1368,8 @@
       <div class="view-panel active" data-view="market">
         <section class="hero">
           <div class="hero-card">
-            <div class="pill">23个系统统一展示</div>
-            <h2>用一个面板完成共享岗位领取与分成。</h2>
-          <p>
-              聚合分公司共享岗位，支持快速筛选、领取和状态回写展示。新增多分公司协作、比例/固定分成与节点付款演示。
-              演示模式数据为模拟数据，不接后端。
-          </p>
+            <h2>岗位共享、协作做单、账单结算一屏掌控</h2>
+            <p>聚合跨分支协作岗位，实时追踪领取进度、推荐简历与分成账单。</p>
             <div class="hero-actions">
               <button class="btn primary">发起共享岗位</button>
               <button class="btn ghost">查看接单规则</button>
@@ -1068,23 +1392,63 @@
               <div class="stat-value" id="stat-expiring">0</div>
               <div class="stat-label">即将到期</div>
             </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-billed">0</div>
+              <div class="stat-label">已生成账单</div>
+            </div>
           </div>
         </section>
 
         <section class="filters">
-          <div class="search-box">
-            <input id="searchInput" type="text" placeholder="搜索岗位名称/城市/公司" />
+          <div class="search-box wide">
+            <input id="searchInput" type="text" placeholder="搜索岗位名称/编号/城市/分公司" />
           </div>
           <div class="select-box">
             <select id="companySelect">
               <option value="all">全部分公司</option>
             </select>
           </div>
+          <div class="select-box">
+            <select id="modeSelect">
+              <option value="all">分成模式</option>
+              <option value="ratio">比例分成</option>
+              <option value="fixed">固定金额</option>
+            </select>
+          </div>
+          <div class="select-box">
+            <select id="levelSelect">
+              <option value="all">招聘职级</option>
+            </select>
+          </div>
+          <div class="select-box">
+            <select id="validitySelect">
+              <option value="all">有效期范围</option>
+              <option value="7">近 7 天</option>
+              <option value="30">近 30 天</option>
+              <option value="3">即将到期</option>
+            </select>
+          </div>
+        </section>
+        <section class="filter-bar">
           <div class="chip-group" id="statusChips">
             <button class="chip active" data-status="all">全部</button>
             <button class="chip" data-status="available">可领取</button>
             <button class="chip" data-status="claimed">已领取</button>
+            <button class="chip" data-status="full">已领满</button>
             <button class="chip" data-status="expiring">即将到期</button>
+            <button class="chip" data-status="ended">已结束</button>
+          </div>
+          <div class="filter-actions">
+            <div class="select-box">
+              <select id="sortSelect">
+                <option value="default">默认排序</option>
+                <option value="expiry">有效期优先</option>
+                <option value="publish">最新发布</option>
+                <option value="bill">账单状态</option>
+                <option value="priority">优先级</option>
+              </select>
+            </div>
+            <button class="btn ghost" id="exportBtn">导出Excel</button>
           </div>
         </section>
 
@@ -1105,11 +1469,7 @@
       <div class="view-panel" data-view="work">
         <section class="work-hero">
           <div class="hero-card">
-            <div class="pill">我的做单</div>
-            <h2>已领取岗位的协作与进度总览。</h2>
-            <p>
-              展示我接单后的协作分公司、分成模式与节点付款，并按招聘流程追踪当前进度。
-            </p>
+            <h2>我的做单进度总览</h2>
             <div class="hero-actions">
               <button class="btn ghost" data-view-target="market">返回接单中心</button>
             </div>
@@ -1128,8 +1488,12 @@
               <div class="stat-label">已入职</div>
             </div>
             <div class="stat-card">
-              <div class="stat-value" id="stat-my-due">0</div>
-              <div class="stat-label">待支付节点</div>
+              <div class="stat-value" id="stat-my-pending">0</div>
+              <div class="stat-label">待确认账单</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-my-confirmed">0</div>
+              <div class="stat-label">已确认账单</div>
             </div>
           </div>
         </section>
@@ -1147,9 +1511,7 @@
       <div class="view-panel" data-view="post">
         <section class="work-hero">
           <div class="hero-card">
-            <div class="pill">我的发单</div>
-            <h2>我发布的订单已被协作分公司领取。</h2>
-            <p>查看别人推荐给我的简历，并对简历标记招聘流程阶段。</p>
+            <h2>我的发单简历回收与标记</h2>
             <div class="hero-actions">
               <button class="btn ghost" data-view-target="market">返回接单中心</button>
             </div>
@@ -1171,6 +1533,14 @@
               <div class="stat-value" id="stat-post-pending">0</div>
               <div class="stat-label">待推进</div>
             </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-post-bill-pending">0</div>
+              <div class="stat-label">待确认账单</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-post-bill-confirmed">0</div>
+              <div class="stat-label">已确认账单</div>
+            </div>
           </div>
         </section>
 
@@ -1181,6 +1551,82 @@
           </div>
           <div class="work-orders" id="postOrderList"></div>
           <div class="empty-state hidden" id="postEmpty">暂无被接单的发单，等协作分公司领取。</div>
+        </section>
+      </div>
+
+      <div class="view-panel" data-view="billing">
+        <section class="work-hero">
+          <div class="hero-card">
+            <h2>账单管理与结算进度</h2>
+            <p>集中查看分成账单状态，支持筛选、追踪与批量导出。</p>
+            <div class="hero-actions">
+              <button class="btn ghost" data-view-target="market">返回接单中心</button>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="stat-bill-total">0</div>
+              <div class="stat-label">账单总数</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-bill-pending">0</div>
+              <div class="stat-label">待确认</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-bill-confirmed">0</div>
+              <div class="stat-label">已确认</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="filters bill-filters">
+          <div class="search-box wide">
+            <input id="billSearchInput" type="text" placeholder="搜索账单编号/岗位/分公司" />
+          </div>
+          <div class="select-box">
+            <select id="billStatusSelect">
+              <option value="all">账单状态</option>
+              <option value="pending">待确认</option>
+              <option value="confirmed">已确认</option>
+            </select>
+          </div>
+          <div class="select-box">
+            <select id="billRoleSelect">
+              <option value="all">我的角色</option>
+              <option value="issuer">我发的账单</option>
+              <option value="receiver">我接单收到</option>
+            </select>
+          </div>
+          <div class="select-box">
+            <select id="billModeSelect">
+              <option value="all">分成模式</option>
+              <option value="ratio">比例分成</option>
+              <option value="fixed">固定金额</option>
+            </select>
+          </div>
+          <div class="select-box">
+            <select id="billTimeSelect">
+              <option value="all">生成时间</option>
+              <option value="7">近 7 天</option>
+              <option value="30">近 30 天</option>
+              <option value="60">近 60 天</option>
+            </select>
+          </div>
+        </section>
+        <section class="filter-bar">
+          <div class="pill">状态变更实时同步</div>
+          <div class="filter-actions">
+            <button class="btn ghost" id="billExportBtn">批量导出</button>
+          </div>
+        </section>
+
+        <section class="board">
+          <div class="board-header">
+            <h3>账单列表</h3>
+            <span id="billBoardCount">0 条</span>
+          </div>
+          <div class="bill-list" id="billList"></div>
+          <div class="empty-state hidden" id="billEmpty">暂无账单记录。</div>
         </section>
       </div>
     </main>
@@ -1200,6 +1646,21 @@
       </div>
     </div>
 
+    <div class="drawer" id="billDrawer" aria-hidden="true">
+      <div class="drawer-backdrop" data-action="close-bill"></div>
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <div>
+            <div class="pill">账单详情</div>
+            <h3 id="billDrawerTitle">-</h3>
+            <div class="drawer-sub" id="billDrawerMeta"></div>
+          </div>
+          <button class="btn ghost" data-action="close-bill">关闭</button>
+        </div>
+        <div class="drawer-content" id="billDrawerContent"></div>
+      </div>
+    </div>
+
     <script>
       const currentUser = { id: "u_me", name: "周予" };
       const pipelineStages = ["初筛", "推荐", "面试", "offer", "入职"];
@@ -1216,6 +1677,23 @@
         入职: "onboard",
         淘汰: "reject"
       };
+      const orderStatusLabels = {
+        available: "可领取",
+        claimed: "已领取",
+        full: "已领满",
+        ended: "已结束"
+      };
+      const billStatusLabels = {
+        pending: "待确认",
+        confirmed: "已确认"
+      };
+      const billStatusOrder = {
+        pending: 1,
+        confirmed: 2,
+        none: 3
+      };
+      const shareScopes = ["全部分支机构", "指定分支机构"];
+      const closeRules = ["有效期结束/招聘完成", "有效期结束/手动关闭", "招聘完成/手动关闭"];
       const candidateNames = ["林澈", "周允", "谢雯", "李旻", "陈屿", "曹安", "伍珊", "叶舟", "苏黎", "赵衡"];
       const candidateSources = ["内推", "猎头", "社招", "校招"];
       const candidateUpdates = ["刚刚", "1 天前", "2 天前", "3 天前", "5 天前"];
@@ -1307,7 +1785,7 @@
 
       const ratioPlans = [
         { splits: [60, 40] },
-        { splits: [50, 30, 20] },
+        { splits: [55, 45] },
         { splits: [70, 30] }
       ];
       const fixedPlans = [
@@ -1382,6 +1860,19 @@
         return `¥${value}`;
       }
 
+      function formatDate(date) {
+        if (!date) return "-";
+        const year = date.getFullYear();
+        const month = `${date.getMonth() + 1}`.padStart(2, "0");
+        const day = `${date.getDate()}`.padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      }
+
+      function formatDateRange(start, end) {
+        if (!start || !end) return "-";
+        return `${formatDate(start)} ~ ${formatDate(end)}`;
+      }
+
       function formatPartnerSummary(partners) {
         return partners
           .map((partner) => `${partner.name}${partner.role ? `(${partner.role})` : ""}`)
@@ -1428,9 +1919,10 @@
         const useRatio = index % 2 === 0;
         if (useRatio) {
           const plan = ratioPlans[index % ratioPlans.length];
-          const partners = pickPartners(index, plan.splits.length).map((partner, idx) => ({
+          const splits = plan.splits.slice(0, 2);
+          const partners = pickPartners(index, splits.length).map((partner, idx) => ({
             ...partner,
-            ratio: plan.splits[idx],
+            ratio: splits[idx],
             role: idx === 0 ? "发起方" : "协作方"
           }));
           return {
@@ -1438,7 +1930,8 @@
             label: "比例分成",
             partners,
             ratioLabel: partners.map((partner) => partner.ratio).join(":"),
-            ratioSummary: partners.map((partner) => `${partner.name} ${partner.ratio}%`).join(" / ")
+            ratioSummary: partners.map((partner) => `${partner.name} ${partner.ratio}%`).join(" / "),
+            settlementNode: "入职"
           };
         }
         const plan = fixedPlans[index % fixedPlans.length];
@@ -1452,7 +1945,8 @@
           label: "固定金额",
           partners,
           total: plan.total,
-          milestones: buildMilestones(plan.milestones, progressIndex)
+          milestones: buildMilestones(plan.milestones, progressIndex),
+          settlementNode: plan.milestones[plan.milestones.length - 1].stage
         };
       }
 
@@ -1501,6 +1995,44 @@
             status
           };
         });
+      }
+
+      function buildBillItem(seed, stage, amount, status, stageIndex) {
+        const indexOffset = Math.max(0, stageIndex);
+        const ageDays = 2 + ((seed + indexOffset) % 15);
+        return {
+          id: `BILL-${3001 + seed}-${indexOffset + 1}`,
+          status,
+          stage,
+          amount,
+          ageDays,
+          createdAt: `${ageDays} 天前`
+        };
+      }
+
+      function buildBills(seed, collaboration, progressIndex) {
+        const bills = [];
+        if (collaboration.mode === "fixed") {
+          collaboration.milestones.forEach((milestone) => {
+            if (!["paid", "due"].includes(milestone.status)) return;
+            const status = milestone.status === "paid" ? "confirmed" : "pending";
+            const stageIndex = pipelineStages.indexOf(milestone.stage);
+            bills.push(buildBillItem(seed, milestone.stage, milestone.amount, status, stageIndex));
+          });
+          return bills;
+        }
+        if (seed % 3 !== 0) return bills;
+        const stage =
+          progressIndex >= pipelineStages.length - 1
+            ? "入职"
+            : progressIndex >= pipelineStages.length - 2
+              ? "offer"
+              : "面试";
+        const amount = 18000 + (seed % 5) * 2500;
+        const status = progressIndex >= pipelineStages.length - 1 ? "confirmed" : "pending";
+        const stageIndex = pipelineStages.indexOf(stage);
+        bills.push(buildBillItem(seed, stage, amount, status, stageIndex));
+        return bills;
       }
 
       function getShareBadge(order) {
@@ -1593,15 +2125,194 @@
         ].join(" · ");
       }
 
+      function getStageIndex(status) {
+        const index = pipelineStages.indexOf(status);
+        return index >= 0 ? index : 0;
+      }
+
+      function updateOrderProgress(order) {
+        if (!order.inboundCandidates || !order.inboundCandidates.length) return;
+        const maxIndex = order.inboundCandidates.reduce((max, candidate) => {
+          return Math.max(max, getStageIndex(candidate.status));
+        }, 0);
+        order.progressIndex = maxIndex;
+        order.pipeline = buildPipeline(maxIndex);
+        if (order.collaboration.mode === "fixed" && order.collaboration.milestones) {
+          order.collaboration.milestones = order.collaboration.milestones.map((milestone) => {
+            const stageIndex = pipelineStages.indexOf(milestone.stage);
+            let status = "pending";
+            if (stageIndex >= 0 && stageIndex < maxIndex) {
+              status = "paid";
+            } else if (stageIndex === maxIndex) {
+              status = "due";
+            }
+            return { ...milestone, status };
+          });
+        }
+      }
+
+      function getBillRole(order) {
+        if (order.postedByMe) {
+          return { type: "issuer", label: "发单方", tagClass: "info" };
+        }
+        if (order.claimerId === currentUser.id) {
+          return { type: "receiver", label: "接单方", tagClass: "success" };
+        }
+        return { type: "other", label: "其他", tagClass: "muted" };
+      }
+
+      function getBillCandidates(order) {
+        const list = order.postedByMe ? order.inboundCandidates : order.candidates;
+        if (!list) return [];
+        return list.map((candidate) => ({
+          name: candidate.name,
+          status: candidate.status,
+          update: candidate.update || "-"
+        }));
+      }
+
+      function filterCandidatesByStage(candidates, stage) {
+        const stageIndex = getStageIndex(stage);
+        return candidates.filter(
+          (candidate) =>
+            candidate.status !== "淘汰" && getStageIndex(candidate.status) >= stageIndex
+        );
+      }
+
+      function renderCandidateChips(candidates) {
+        if (!candidates.length) {
+          return `<span class="tag muted">暂无</span>`;
+        }
+        return `
+          <div class="candidate-chips">
+            ${candidates
+              .map(
+                (candidate) => `
+              <span class="candidate-chip">
+                <span>${candidate.name}</span>
+                <span class="resume-status ${getResumeStatusClass(candidate.status)}">
+                  ${candidate.status}
+                </span>
+              </span>
+            `
+              )
+              .join("")}
+          </div>
+        `;
+      }
+
+      function renderRatioBreakdown(order, totalAmount) {
+        if (!totalAmount) return "";
+        const splits = order.collaboration.partners.map((partner) => {
+          const amount = Math.round((totalAmount * partner.ratio) / 100);
+          return `
+            <div class="split-item">
+              <span>${partner.name}</span>
+              <strong>${partner.ratio}% · ${formatAmount(amount)}</strong>
+            </div>
+          `;
+        });
+        return `
+          <div class="split-list">
+            ${splits.join("")}
+          </div>
+        `;
+      }
+
+      function createBillId(order, stage) {
+        const stageIndex = pipelineStages.indexOf(stage);
+        const suffix = stageIndex >= 0 ? stageIndex + 1 : order.bills.length + 1;
+        return `BILL-${3001 + order.seed}-${suffix}`;
+      }
+
+      function getOrderBills(order) {
+        return Array.isArray(order.bills) ? order.bills : [];
+      }
+
+      function getPrimaryBill(order) {
+        const bills = getOrderBills(order);
+        if (!bills.length) return null;
+        return bills.find((bill) => bill.status === "pending") || bills[0];
+      }
+
+      function getBillCounts(order) {
+        const bills = getOrderBills(order);
+        return {
+          total: bills.length,
+          pending: bills.filter((bill) => bill.status === "pending").length,
+          confirmed: bills.filter((bill) => bill.status === "confirmed").length
+        };
+      }
+
+      function getBillStatusSummary(order) {
+        const counts = getBillCounts(order);
+        if (!counts.total) {
+          return { label: "无账单", className: "muted" };
+        }
+        if (counts.pending) {
+          return { label: `待确认 ${counts.pending}`, className: "warn" };
+        }
+        return { label: `已确认 ${counts.confirmed}`, className: "success" };
+      }
+
+      function getBillWeight(order) {
+        const bills = getOrderBills(order);
+        if (!bills.length) return billStatusOrder.none;
+        if (bills.some((bill) => bill.status === "pending")) return billStatusOrder.pending;
+        return billStatusOrder.confirmed;
+      }
+
+      function createBillForOrder(order, stage, amountOverride) {
+        const amount =
+          amountOverride !== undefined
+            ? amountOverride
+            : order.collaboration.mode === "ratio"
+              ? 18000 + (order.seed % 5) * 2500
+              : order.collaboration.total;
+        return {
+          id: createBillId(order, stage || order.settlementNode),
+          status: "pending",
+          stage: stage || order.settlementNode,
+          amount,
+          ageDays: 0,
+          createdAt: "刚刚"
+        };
+      }
+
+      function addBillForStage(order, stage, amount) {
+        const bills = getOrderBills(order);
+        if (bills.some((bill) => bill.stage === stage)) return;
+        const nextBill = createBillForOrder(order, stage, amount);
+        order.bills = [...bills, nextBill].sort(
+          (a, b) => getStageIndex(a.stage) - getStageIndex(b.stage)
+        );
+      }
+
       const orders = companies.map((company, index) => {
         const template = jobTemplates[index % jobTemplates.length];
         const postedByMe = index % 8 === 0;
         const claimedByMe = !postedByMe && index % 9 === 0;
         const claimed = index % 4 === 0 || claimedByMe || postedByMe;
-        const daysLeft = 2 + (index % 6);
+        const daysLeft = index % 12 === 0 ? 0 : 2 + (index % 6);
         const progressIndex = index % pipelineStages.length;
         const collaboration = buildCollaboration(index, progressIndex);
+        const publishedAt = new Date(
+          Date.now() - (shareDurationDays - Math.min(daysLeft, shareDurationDays)) * 86400000
+        );
+        const validUntil = new Date(Date.now() + daysLeft * 86400000);
+        const maxAccept = collaboration.mode === "ratio" ? 1 : 2 + (index % 2);
+        let currentAccept =
+          collaboration.mode === "ratio" ? (claimed ? 1 : 0) : index % (maxAccept + 1);
+        if (claimed && currentAccept === 0) currentAccept = 1;
+        let status = claimed ? "claimed" : "available";
+        if (daysLeft === 0) {
+          status = "ended";
+        } else if (!claimed && currentAccept >= maxAccept) {
+          status = "full";
+        }
+        const bills = buildBills(index, collaboration, progressIndex);
         return {
+          seed: index,
           id: `JOB-${1001 + index}`,
           companyId: company.id,
           companyName: company.name,
@@ -1616,13 +2327,15 @@
           priority: priorities[index % priorities.length],
           channel: channels[index % channels.length],
           sharePolicy: policies[index % policies.length],
+          shareScope: shareScopes[index % shareScopes.length],
+          closeRule: closeRules[index % closeRules.length],
           contact: contacts[index % contacts.length],
           summary: summaries[index % summaries.length],
           requirements: requirementsPool[index % requirementsPool.length],
           owner: postedByMe ? currentUser.name : owners[index % owners.length],
           collaboration,
           ratio: collaboration.mode === "ratio" ? collaboration.ratioLabel : null,
-          status: claimed ? "claimed" : "available",
+          status,
           claimerId: claimed ? (claimedByMe ? currentUser.id : `u_${index}`) : null,
           claimerName: claimed
             ? claimedByMe
@@ -1631,6 +2344,13 @@
             : null,
           claimTime: claimed ? new Date(Date.now() - (index + 1) * 3600 * 1000) : null,
           daysLeft,
+          validFrom: publishedAt,
+          validUntil,
+          publishedAt,
+          maxAccept,
+          currentAccept,
+          settlementNode: collaboration.settlementNode,
+          bills,
           progressIndex,
           pipeline: buildPipeline(progressIndex),
           candidates: buildCandidates(index, progressIndex),
@@ -1642,7 +2362,18 @@
       const filters = {
         search: "",
         company: "all",
-        status: "all"
+        status: "all",
+        mode: "all",
+        level: "all",
+        validity: "all",
+        sort: "default"
+      };
+      const billFilters = {
+        search: "",
+        status: "all",
+        role: "all",
+        mode: "all",
+        time: "all"
       };
       const paginationState = {
         page: 1,
@@ -1656,6 +2387,7 @@
       const statAvailable = document.getElementById("stat-available");
       const statClaimed = document.getElementById("stat-claimed");
       const statExpiring = document.getElementById("stat-expiring");
+      const statBilled = document.getElementById("stat-billed");
       const paginationEl = document.getElementById("pagination");
       const pageInfo = document.getElementById("pageInfo");
       const pagePrev = document.getElementById("pagePrev");
@@ -1664,6 +2396,10 @@
       const drawerTitle = document.getElementById("drawerTitle");
       const drawerMeta = document.getElementById("drawerMeta");
       const drawerContent = document.getElementById("drawerContent");
+      const billDrawer = document.getElementById("billDrawer");
+      const billDrawerTitle = document.getElementById("billDrawerTitle");
+      const billDrawerMeta = document.getElementById("billDrawerMeta");
+      const billDrawerContent = document.getElementById("billDrawerContent");
       const workOrderList = document.getElementById("workOrderList");
       const workBoardCount = document.getElementById("workBoardCount");
       const workEmpty = document.getElementById("workEmpty");
@@ -1672,27 +2408,50 @@
       const postBoardCount = document.getElementById("postBoardCount");
       const postEmpty = document.getElementById("postEmpty");
       const postCountBadge = document.getElementById("postCountBadge");
+      const billCountBadge = document.getElementById("billCountBadge");
       const statMyTotal = document.getElementById("stat-my-total");
       const statMyActive = document.getElementById("stat-my-active");
       const statMyOnboard = document.getElementById("stat-my-onboard");
-      const statMyDue = document.getElementById("stat-my-due");
+      const statMyPending = document.getElementById("stat-my-pending");
+      const statMyConfirmed = document.getElementById("stat-my-confirmed");
       const statPostTotal = document.getElementById("stat-post-total");
       const statPostClaimed = document.getElementById("stat-post-claimed");
       const statPostResume = document.getElementById("stat-post-resume");
       const statPostPending = document.getElementById("stat-post-pending");
+      const statPostBillPending = document.getElementById("stat-post-bill-pending");
+      const statPostBillConfirmed = document.getElementById("stat-post-bill-confirmed");
+      const billList = document.getElementById("billList");
+      const billBoardCount = document.getElementById("billBoardCount");
+      const billEmpty = document.getElementById("billEmpty");
+      const statBillTotal = document.getElementById("stat-bill-total");
+      const statBillPending = document.getElementById("stat-bill-pending");
+      const statBillConfirmed = document.getElementById("stat-bill-confirmed");
       const viewPanels = document.querySelectorAll(".view-panel");
       const viewButtons = document.querySelectorAll(".view-switch [data-view-target]");
+      const modeSelect = document.getElementById("modeSelect");
+      const levelSelect = document.getElementById("levelSelect");
+      const validitySelect = document.getElementById("validitySelect");
+      const sortSelect = document.getElementById("sortSelect");
+      const billSearchInput = document.getElementById("billSearchInput");
+      const billStatusSelect = document.getElementById("billStatusSelect");
+      const billRoleSelect = document.getElementById("billRoleSelect");
+      const billModeSelect = document.getElementById("billModeSelect");
+      const billTimeSelect = document.getElementById("billTimeSelect");
+      const exportBtn = document.getElementById("exportBtn");
+      const billExportBtn = document.getElementById("billExportBtn");
       let activeOrderId = null;
 
       function renderStats() {
         const total = orders.length;
         const available = orders.filter((order) => order.status === "available").length;
         const claimed = orders.filter((order) => order.status === "claimed").length;
-        const expiring = orders.filter((order) => order.daysLeft <= 2).length;
+        const expiring = orders.filter((order) => order.daysLeft > 0 && order.daysLeft <= 2).length;
+        const billed = orders.filter((order) => order.bills && order.bills.length).length;
         statTotal.textContent = total;
         statAvailable.textContent = available;
         statClaimed.textContent = claimed;
         statExpiring.textContent = expiring;
+        statBilled.textContent = billed;
       }
 
       function formatClaimTime(date) {
@@ -1701,7 +2460,29 @@
         return `${hours} 小时前`;
       }
 
+      function syncOrderStatus(order) {
+        if (order.daysLeft <= 0) {
+          order.status = "ended";
+          return;
+        }
+        if (!order.claimerId && order.currentAccept >= order.maxAccept) {
+          order.status = "full";
+          return;
+        }
+        if (order.claimerId) {
+          order.status = "claimed";
+          return;
+        }
+        order.status = "available";
+      }
+
       function getClaimState(order) {
+        if (order.status === "ended") {
+          return { claimable: false, claimedByMe: false, label: "已结束", className: "disabled" };
+        }
+        if (order.status === "full") {
+          return { claimable: false, claimedByMe: false, label: "已领满", className: "disabled" };
+        }
         const claimable = order.status === "available";
         const claimedByMe = order.claimerId === currentUser.id;
         return {
@@ -1741,6 +2522,14 @@
             note: `领取人 ${order.claimerName}`
           });
         }
+        const primaryBill = getPrimaryBill(order);
+        if (primaryBill) {
+          items.push({
+            title: "账单生成",
+            time: primaryBill.createdAt,
+            note: `生成 ${order.bills.length} 张账单 · 最新 ${primaryBill.id} · ${billStatusLabels[primaryBill.status]}`
+          });
+        }
         items.push({
           title: "状态回写",
           time: "实时",
@@ -1751,6 +2540,7 @@
 
       function openDrawer(order) {
         if (!order) return;
+        closeBillDrawer();
         activeOrderId = order.id;
         const { label: actionLabel, className: actionClass } = getClaimState(order);
         const urgency = getUrgency(order);
@@ -1778,6 +2568,22 @@
           order.claimerId === currentUser.id
             ? `<button class="btn ghost" data-action="go-work" data-id="${order.id}">进入做单</button>`
             : "";
+        const billCounts = getBillCounts(order);
+        const primaryBill = getPrimaryBill(order);
+        const billStatus = billCounts.total
+          ? billCounts.pending
+            ? `待确认 ${billCounts.pending}`
+            : `已确认 ${billCounts.confirmed}`
+          : "未生成";
+        const billAmount = primaryBill ? formatAmount(primaryBill.amount) : "-";
+        const billStage = primaryBill ? primaryBill.stage : order.settlementNode;
+        const billId = primaryBill ? primaryBill.id : "-";
+        const billButton = primaryBill
+          ? `<button class="btn ghost" data-action="bill" data-id="${order.id}" data-bill-id="${primaryBill.id}">
+               查看账单
+             </button>`
+          : "";
+        const validityRange = formatDateRange(order.validFrom, order.validUntil);
         drawerTitle.textContent = order.title;
         drawerMeta.innerHTML = `
           <span>${order.companyName}</span>
@@ -1821,14 +2627,23 @@
                 ${fixedAmountRow}
                 ${shareBreakdownRow}
                 <div class="detail-row"><span>共享策略</span><strong>${order.sharePolicy}</strong></div>
-                <div class="detail-row"><span>共享有效期</span><strong>剩余 ${order.daysLeft} 天</strong></div>
+                <div class="detail-row"><span>接单进度</span><strong>${order.currentAccept}/${order.maxAccept}</strong></div>
+              </div>
+            </div>
+            <div class="detail-card">
+              <h4>共享规则</h4>
+              <div class="detail-list">
+                <div class="detail-row"><span>共享范围</span><strong>${order.shareScope}</strong></div>
+                <div class="detail-row"><span>有效期</span><strong>${validityRange}</strong></div>
+                <div class="detail-row"><span>结算节点</span><strong>${order.settlementNode}</strong></div>
+                <div class="detail-row"><span>关闭条件</span><strong>${order.closeRule}</strong></div>
                 <div class="detail-row"><span>发起人</span><strong>${order.owner}</strong></div>
               </div>
             </div>
             <div class="detail-card">
               <h4>领取状态</h4>
               <div class="detail-list">
-                <div class="detail-row"><span>当前状态</span><strong>${order.status === "available" ? "可领取" : "已领取"}</strong></div>
+                <div class="detail-row"><span>当前状态</span><strong>${orderStatusLabels[order.status]}</strong></div>
                 <div class="detail-row"><span>领取人</span><strong>${order.claimerName || "未领取"}</strong></div>
                 <div class="detail-row"><span>领取时间</span><strong>${formatClaimTime(order.claimTime)}</strong></div>
                 <div class="detail-row"><span>联系人</span><strong>${order.contact}</strong></div>
@@ -1838,10 +2653,21 @@
                   ${actionLabel}
                 </button>
                 ${workButton}
+                ${billButton}
                 <button class="btn ghost" data-action="close-drawer">关闭</button>
               </div>
             </div>
             <div class="detail-card">
+              <h4>账单信息</h4>
+              <div class="detail-list">
+                <div class="detail-row"><span>账单状态</span><strong>${billStatus}</strong></div>
+                <div class="detail-row"><span>账单数量</span><strong>${billCounts.total}</strong></div>
+                <div class="detail-row"><span>账单编号</span><strong>${billId}</strong></div>
+                <div class="detail-row"><span>结算金额</span><strong>${billAmount}</strong></div>
+                <div class="detail-row"><span>触发节点</span><strong>${billStage}</strong></div>
+              </div>
+            </div>
+            <div class="detail-card full">
               <h4>岗位描述</h4>
               <div class="detail-list">
                 <div>${order.summary}</div>
@@ -1866,19 +2692,131 @@
         document.body.classList.remove("drawer-open");
       }
 
+      function openBillDrawer(order, billId) {
+        if (!order) return;
+        const bills = getOrderBills(order);
+        if (!bills.length) return;
+        const bill = billId ? bills.find((item) => item.id === billId) : getPrimaryBill(order);
+        if (!bill) return;
+        closeDrawer();
+        const role = getBillRole(order);
+        const candidates = getBillCandidates(order);
+        const settlementCandidates = filterCandidatesByStage(candidates, bill.stage);
+        const receivers = order.collaboration.partners.filter((partner) => partner.role === "协作方");
+        const receiverLabel = receivers.length ? formatPartnerShort(receivers) : "-";
+        billDrawerTitle.textContent = `${bill.id} · ${order.title}`;
+        billDrawerMeta.innerHTML = `
+          <span>${order.companyName}</span>
+          <span>· ${order.id}</span>
+          <span class="badge">${order.collaboration.label}</span>
+          <span class="badge ${role.tagClass}">我的角色:${role.label}</span>
+          <span class="badge">${bill.stage}</span>
+          <span class="badge ${bill.status === "pending" ? "urgent" : ""}">${billStatusLabels[bill.status]}</span>
+        `;
+        const billContent =
+          order.collaboration.mode === "fixed"
+            ? `
+              <div class="detail-card full">
+                <h4>节点账单明细</h4>
+                <div class="detail-list">
+                  <div class="detail-row"><span>结算节点</span><strong>${bill.stage}</strong></div>
+                  <div class="detail-row"><span>节点金额</span><strong>${formatAmount(bill.amount)}</strong></div>
+                  <div class="detail-row"><span>触发简历</span><strong>${settlementCandidates.length} 人</strong></div>
+                </div>
+                ${renderCandidateChips(settlementCandidates)}
+              </div>
+            `
+            : `
+              <div class="detail-card">
+                <h4>比例拆分</h4>
+                ${renderRatioBreakdown(order, bill.amount)}
+              </div>
+              <div class="detail-card">
+                <h4>触发简历</h4>
+                <div class="detail-list">
+                  <div class="detail-row"><span>结算节点</span><strong>${bill.stage}</strong></div>
+                  <div class="detail-row"><span>触发人数</span><strong>${settlementCandidates.length}</strong></div>
+                </div>
+                ${renderCandidateChips(settlementCandidates)}
+              </div>
+            `;
+        billDrawerContent.innerHTML = `
+          <div class="detail-grid">
+            <div class="detail-card">
+              <h4>账单信息</h4>
+              <div class="detail-list">
+                <div class="detail-row"><span>账单状态</span><strong>${billStatusLabels[bill.status]}</strong></div>
+                <div class="detail-row"><span>结算金额</span><strong>${formatAmount(bill.amount)}</strong></div>
+                <div class="detail-row"><span>触发节点</span><strong>${bill.stage}</strong></div>
+                <div class="detail-row"><span>生成时间</span><strong>${bill.createdAt}</strong></div>
+              </div>
+            </div>
+            <div class="detail-card">
+              <h4>参与方信息</h4>
+              <div class="detail-list">
+                <div class="detail-row"><span>发起方</span><strong>${order.companyName}</strong></div>
+                <div class="detail-row"><span>接单方</span><strong>${receiverLabel}</strong></div>
+                <div class="detail-row"><span>分成模式</span><strong>${order.collaboration.label}</strong></div>
+                <div class="detail-row"><span>结算规则</span><strong>${bill.stage} 触发</strong></div>
+              </div>
+            </div>
+            ${billContent}
+          </div>
+        `;
+        billDrawer.classList.add("open");
+        billDrawer.setAttribute("aria-hidden", "false");
+        document.body.classList.add("drawer-open");
+      }
+
+      function closeBillDrawer() {
+        billDrawer.classList.remove("open");
+        billDrawer.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("drawer-open");
+      }
+
       function matchesFilter(order) {
         const searchTerm = filters.search.trim().toLowerCase();
-        const searchable = `${order.title} ${order.location} ${order.companyName}`.toLowerCase();
+        const searchable = `${order.title} ${order.location} ${order.companyName} ${order.id} ${order.dept}`.toLowerCase();
         if (searchTerm && !searchable.includes(searchTerm)) return false;
         if (filters.company !== "all" && order.companyId !== filters.company) return false;
-        if (filters.status === "expiring" && order.daysLeft > 2) return false;
-        if (filters.status !== "all" && filters.status !== "expiring" && order.status !== filters.status)
+        if (filters.mode !== "all" && order.collaboration.mode !== filters.mode) return false;
+        if (filters.level !== "all" && order.level !== filters.level) return false;
+        if (filters.validity !== "all") {
+          const limit = Number(filters.validity);
+          if (Number.isFinite(limit) && order.daysLeft > limit) return false;
+        }
+        if (filters.status === "expiring" && (order.daysLeft <= 0 || order.daysLeft > 2))
+          return false;
+        if (
+          ["available", "claimed", "full", "ended"].includes(filters.status) &&
+          order.status !== filters.status
+        )
           return false;
         return true;
       }
 
+      function getPriorityScore(priority) {
+        if (priority === "高") return 3;
+        if (priority === "中") return 2;
+        return 1;
+      }
+
+      function sortOrders(list) {
+        const sorted = [...list];
+        if (filters.sort === "expiry") {
+          sorted.sort((a, b) => a.daysLeft - b.daysLeft);
+        } else if (filters.sort === "publish") {
+          sorted.sort((a, b) => b.publishedAt - a.publishedAt);
+        } else if (filters.sort === "bill") {
+          sorted.sort((a, b) => getBillWeight(a) - getBillWeight(b));
+        } else if (filters.sort === "priority") {
+          sorted.sort((a, b) => getPriorityScore(b.priority) - getPriorityScore(a.priority));
+        }
+        return sorted;
+      }
+
       function renderOrders() {
-        const filtered = orders.filter(matchesFilter);
+        const filtered = sortOrders(orders.filter(matchesFilter));
         const totalPages = Math.max(1, Math.ceil(filtered.length / paginationState.perPage));
         paginationState.totalPages = totalPages;
         if (paginationState.page > totalPages) {
@@ -1913,11 +2851,14 @@
 
         const cards = paged
           .map((order) => {
-            const statusLabel = order.status === "available" ? "可领取" : "已领取";
+            const statusLabel = orderStatusLabels[order.status] || "可领取";
             const { label: actionLabel, className: actionClass } = getClaimState(order);
-            const expiringTag = order.daysLeft <= 2 ? `<span class="tag alert">即将到期</span>` : "";
+            const expiringTag =
+              order.daysLeft > 0 && order.daysLeft <= 2 ? `<span class="tag alert">即将到期</span>` : "";
             const partnerSummary = formatPartnerShort(order.collaboration.partners);
             const shareBadge = getShareBadge(order);
+            const billSummary = getBillStatusSummary(order);
+            const primaryBill = getPrimaryBill(order);
             return `
             <article class="order-card">
               <div class="order-main">
@@ -1934,12 +2875,16 @@
                   <span class="tag">${order.dept}</span>
                   <span class="tag">${order.headcount}人</span>
                   <span class="tag">${order.priority}优先</span>
+                  <span class="tag">${order.collaboration.label}</span>
+                  <span class="tag ${billSummary.className}">账单:${billSummary.label}</span>
                   ${expiringTag}
                 </div>
                 <div class="order-sub">
                   <span>标签: ${order.tags.join(" / ")}</span>
                   <span>协作: ${partnerSummary}</span>
-                  <span>有效期: 剩余 ${order.daysLeft} 天</span>
+                  <span>接单进度: ${order.currentAccept}/${order.maxAccept}</span>
+                  <span>结算节点: ${order.settlementNode}</span>
+                  <span>有效期: ${formatDateRange(order.validFrom, order.validUntil)}</span>
                 </div>
               </div>
               <div class="order-side">
@@ -1960,6 +2905,13 @@
                   <button class="btn ghost" data-action="detail" data-id="${order.id}">
                     查看详情
                   </button>
+                  ${
+                    primaryBill
+                      ? `<button class="btn ghost" data-action="bill" data-id="${order.id}" data-bill-id="${primaryBill.id}">
+                           查看账单
+                         </button>`
+                      : ""
+                  }
                 </div>
               </div>
             </article>
@@ -1979,14 +2931,20 @@
           (order) => order.progressIndex >= pipelineStages.length - 1
         ).length;
         const active = total - completed;
-        const dueCount = myOrders.reduce((sum, order) => {
-          if (order.collaboration.mode !== "fixed") return sum;
-          return sum + order.collaboration.milestones.filter((milestone) => milestone.status === "due").length;
-        }, 0);
+        const billCounts = myOrders.reduce(
+          (acc, order) => {
+            const counts = getBillCounts(order);
+            acc.pending += counts.pending;
+            acc.confirmed += counts.confirmed;
+            return acc;
+          },
+          { pending: 0, confirmed: 0 }
+        );
         statMyTotal.textContent = total;
         statMyActive.textContent = active;
         statMyOnboard.textContent = completed;
-        statMyDue.textContent = dueCount;
+        statMyPending.textContent = billCounts.pending;
+        statMyConfirmed.textContent = billCounts.confirmed;
       }
 
       function renderWorkOrders() {
@@ -2014,6 +2972,12 @@
                 : renderMilestoneList(order.collaboration.milestones);
             const breakdownLabel = order.collaboration.mode === "ratio" ? "比例拆分" : "节点付款";
             const stageLabel = pipelineStages[order.progressIndex] || "-";
+            const billSummary = getBillStatusSummary(order);
+            const billCounts = getBillCounts(order);
+            const primaryBill = getPrimaryBill(order);
+            const billAmount = primaryBill ? formatAmount(primaryBill.amount) : "-";
+            const billStage = primaryBill ? primaryBill.stage : order.settlementNode;
+            const billId = primaryBill ? primaryBill.id : "-";
             const partnerChips = order.collaboration.partners
               .map(
                 (partner) =>
@@ -2078,6 +3042,16 @@
                     <div class="share-inline">${shareSummary}</div>
                   </div>
                   <div class="work-block">
+                    <h5>账单信息</h5>
+                    <div class="share-inline">
+                      <span class="tag ${billSummary.className}">状态:${billSummary.label}</span>
+                      <span>账单数: ${billCounts.total}</span>
+                      <span>金额: ${billAmount}</span>
+                      <span>编号: ${billId}</span>
+                      <span>节点: ${billStage}</span>
+                    </div>
+                  </div>
+                  <div class="work-block">
                     <h5>招聘流程</h5>
                     <div class="pipeline">${renderPipeline(order.pipeline)}</div>
                   </div>
@@ -2091,6 +3065,18 @@
                     <div class="resume-list">${resumeList}</div>
                   </div>
                 </div>
+                <div class="work-actions">
+                  <button class="btn ghost" data-action="detail" data-id="${order.id}">
+                    查看详情
+                  </button>
+                  ${
+                    primaryBill
+                      ? `<button class="btn ghost" data-action="bill" data-id="${order.id}" data-bill-id="${primaryBill.id}">
+                           查看账单
+                         </button>`
+                      : ""
+                  }
+                </div>
               </article>
             `;
           })
@@ -2098,13 +3084,13 @@
       }
 
       function getPostedOrders() {
-        return orders.filter((order) => order.postedByMe && order.status === "claimed");
+        return orders.filter((order) => order.postedByMe);
       }
 
       function renderPostStats(postedOrders) {
         if (!statPostTotal) return;
         const total = postedOrders.length;
-        const claimedCount = postedOrders.filter((order) => order.claimerId !== currentUser.id).length;
+        const claimedCount = postedOrders.filter((order) => Boolean(order.claimerId)).length;
         const resumeCount = postedOrders.reduce(
           (sum, order) => sum + order.inboundCandidates.length,
           0
@@ -2117,10 +3103,21 @@
             ).length
           );
         }, 0);
+        const billCounts = postedOrders.reduce(
+          (acc, order) => {
+            const counts = getBillCounts(order);
+            acc.pending += counts.pending;
+            acc.confirmed += counts.confirmed;
+            return acc;
+          },
+          { pending: 0, confirmed: 0 }
+        );
         statPostTotal.textContent = total;
         statPostClaimed.textContent = claimedCount;
         statPostResume.textContent = resumeCount;
         statPostPending.textContent = pendingCount;
+        statPostBillPending.textContent = billCounts.pending;
+        statPostBillConfirmed.textContent = billCounts.confirmed;
       }
 
       function renderPostedOrders() {
@@ -2149,6 +3146,15 @@
               )
               .join("");
             const stageLabel = pipelineStages[order.progressIndex] || "-";
+            const billSummary = getBillStatusSummary(order);
+            const billCounts = getBillCounts(order);
+            const primaryBill = getPrimaryBill(order);
+            const billAmount = primaryBill ? formatAmount(primaryBill.amount) : "-";
+            const billStage = primaryBill ? primaryBill.stage : order.settlementNode;
+            const billId = primaryBill ? primaryBill.id : "-";
+            const postState = order.claimerId
+              ? { label: "已接单", className: "claimed" }
+              : { label: "待领取", className: "available" };
             const candidates = order.inboundCandidates || [];
             const resumeSummary = summarizeCandidates(candidates);
             const resumeList = candidates.length
@@ -2203,7 +3209,7 @@
                       <span>当前阶段: ${stageLabel}</span>
                     </div>
                   </div>
-                  <div class="status-pill claimed">已接单</div>
+                  <div class="status-pill ${postState.className}">${postState.label}</div>
                 </div>
                 <div class="work-grid">
                   <div class="work-block">
@@ -2216,6 +3222,16 @@
                     <div class="share-inline">${shareSummary}</div>
                   </div>
                   <div class="work-block">
+                    <h5>账单信息</h5>
+                    <div class="share-inline">
+                      <span class="tag ${billSummary.className}">状态:${billSummary.label}</span>
+                      <span>账单数: ${billCounts.total}</span>
+                      <span>金额: ${billAmount}</span>
+                      <span>编号: ${billId}</span>
+                      <span>节点: ${billStage}</span>
+                    </div>
+                  </div>
+                  <div class="work-block">
                     <h5>招聘流程</h5>
                     <div class="pipeline">${renderPipeline(order.pipeline)}</div>
                   </div>
@@ -2225,8 +3241,140 @@
                     <div class="resume-list">${resumeList}</div>
                   </div>
                 </div>
+                <div class="work-actions">
+                  <button class="btn ghost" data-action="detail" data-id="${order.id}">
+                    查看岗位详情
+                  </button>
+                  ${
+                    billCounts.pending
+                      ? `<button class="btn primary" data-bill-action="confirm" data-order-id="${order.id}" data-bill-id="${primaryBill?.id || ""}">
+                           确认账单
+                         </button>`
+                      : primaryBill
+                        ? `<button class="btn ghost" data-action="bill" data-id="${order.id}" data-bill-id="${primaryBill.id}">
+                             查看账单
+                           </button>`
+                        : `<button class="btn disabled" disabled>暂无账单</button>`
+                  }
+                  <button class="btn disabled" disabled>关闭岗位</button>
+                </div>
               </article>
             `;
+          })
+          .join("");
+      }
+
+      function getBills() {
+        return orders.flatMap((order) => {
+          const bills = getOrderBills(order);
+          if (!bills.length) return [];
+          const role = getBillRole(order);
+          if (role.type === "other") return [];
+          const partnerNames = order.collaboration.partners
+            .filter((partner) => partner.role === "协作方")
+            .map((partner) => partner.name)
+            .join(" / ");
+          return bills.map((bill) => ({
+            id: bill.id,
+            orderId: order.id,
+            orderTitle: order.title,
+            companyName: order.companyName,
+            partnerNames: partnerNames || "-",
+            mode: order.collaboration.mode,
+            modeLabel: order.collaboration.label,
+            status: bill.status,
+            stage: bill.stage,
+            amount: bill.amount,
+            ageDays: bill.ageDays,
+            createdAt: bill.createdAt,
+            roleType: role.type,
+            roleLabel: role.label,
+            roleTagClass: role.tagClass,
+            canConfirm: role.type === "issuer" && bill.status === "pending",
+            order
+          }));
+        });
+      }
+
+      function matchesBillFilter(bill) {
+        const term = billFilters.search.trim().toLowerCase();
+        const searchable = `${bill.id} ${bill.orderTitle} ${bill.companyName} ${bill.partnerNames}`.toLowerCase();
+        if (term && !searchable.includes(term)) return false;
+        if (billFilters.status !== "all" && bill.status !== billFilters.status) return false;
+        if (billFilters.role !== "all" && bill.roleType !== billFilters.role) return false;
+        if (billFilters.mode !== "all" && bill.mode !== billFilters.mode) return false;
+        if (billFilters.time !== "all") {
+          const limit = Number(billFilters.time);
+          if (Number.isFinite(limit) && bill.ageDays > limit) return false;
+        }
+        return true;
+      }
+
+      function renderBillStats(bills) {
+        if (!statBillTotal) return;
+        const total = bills.length;
+        const pending = bills.filter((bill) => bill.status === "pending").length;
+        const confirmed = bills.filter((bill) => bill.status === "confirmed").length;
+        statBillTotal.textContent = total;
+        statBillPending.textContent = pending;
+        statBillConfirmed.textContent = confirmed;
+      }
+
+      function renderBills() {
+        if (!billList) return;
+        const bills = getBills();
+        renderBillStats(bills);
+        billCountBadge.textContent = bills.length;
+        const filtered = bills.filter(matchesBillFilter);
+        billBoardCount.textContent = `${filtered.length} 条`;
+        if (!filtered.length) {
+          billList.innerHTML = "";
+          billEmpty.classList.remove("hidden");
+          return;
+        }
+        billEmpty.classList.add("hidden");
+        billList.innerHTML = filtered
+          .map((bill) => {
+            const confirmButtons = bill.canConfirm
+              ? `<button class="btn primary" data-bill-action="confirm" data-order-id="${bill.orderId}" data-bill-id="${bill.id}">
+                   确认账单
+                 </button>`
+              : "";
+            return `
+            <article class="bill-card" data-bill-id="${bill.id}">
+              <div class="bill-head">
+                <div>
+                  <div class="company-line">
+                    <span class="company-dot" style="background:${bill.order.color}"></span>
+                    <span>${bill.companyName}</span>
+                    <span>· ${bill.id}</span>
+                  </div>
+                  <h4 class="bill-title">${bill.orderTitle}</h4>
+                </div>
+                <div class="status-pill ${bill.status}">${billStatusLabels[bill.status]}</div>
+              </div>
+              <div class="bill-meta">
+                <span>发起方: ${bill.companyName}</span>
+                <span>接单方: ${bill.partnerNames}</span>
+                <span>分成模式: ${bill.modeLabel}</span>
+                <span>触发节点: ${bill.stage}</span>
+                <span>生成时间: ${bill.createdAt}</span>
+                <span class="tag ${bill.roleTagClass}">我的角色:${bill.roleLabel}</span>
+              </div>
+              <div class="bill-foot">
+                <div class="bill-amount">${formatAmount(bill.amount)}</div>
+                <div class="bill-actions">
+                  <button class="btn ghost" data-action="detail" data-id="${bill.orderId}">
+                    查看岗位
+                  </button>
+                  <button class="btn ghost" data-action="bill" data-id="${bill.orderId}" data-bill-id="${bill.id}">
+                    查看账单
+                  </button>
+                  ${confirmButtons}
+                </div>
+              </div>
+            </article>
+          `;
           })
           .join("");
       }
@@ -2251,6 +3399,10 @@
           closeDrawer();
           return;
         }
+        if (action === "close-bill") {
+          closeBillDrawer();
+          return;
+        }
         const id = trigger.dataset.id;
         if (!id) return;
         const order = orders.find((item) => item.id === id);
@@ -2270,25 +3422,61 @@
           }, 200);
           return;
         }
+        if (action === "bill") {
+          const billId = trigger.dataset.billId;
+          openBillDrawer(order, billId);
+          return;
+        }
         if (action === "claim") {
           if (order.status === "available") {
             order.status = "claimed";
             order.claimerId = currentUser.id;
             order.claimerName = currentUser.name;
             order.claimTime = new Date();
+            order.currentAccept = Math.min(order.maxAccept, order.currentAccept + 1);
           } else if (order.status === "claimed" && order.claimerId === currentUser.id) {
             order.status = "available";
             order.claimerId = null;
             order.claimerName = null;
             order.claimTime = null;
+            order.currentAccept = Math.max(0, order.currentAccept - 1);
           }
+          syncOrderStatus(order);
           renderStats();
           renderOrders();
           renderWorkOrders();
           renderPostedOrders();
+          renderBills();
           if (activeOrderId === order.id) {
             openDrawer(order);
           }
+        }
+      }
+
+      function handleBillAction(event) {
+        const trigger = event.target.closest("[data-bill-action]");
+        if (!trigger) return;
+        const action = trigger.dataset.billAction;
+        const orderId = trigger.dataset.orderId;
+        const billId = trigger.dataset.billId;
+        if (!orderId) return;
+        const order = orders.find((item) => item.id === orderId);
+        if (!order) return;
+        const bills = getOrderBills(order);
+        if (!bills.length) return;
+        const bill = billId ? bills.find((item) => item.id === billId) : getPrimaryBill(order);
+        if (!bill) return;
+        if (!order.postedByMe || bill.status !== "pending") return;
+        if (action === "confirm") {
+          bill.status = "confirmed";
+        }
+        renderStats();
+        renderOrders();
+        renderWorkOrders();
+        renderPostedOrders();
+        renderBills();
+        if (activeOrderId === order.id) {
+          openDrawer(order);
         }
       }
 
@@ -2303,7 +3491,28 @@
         const candidate = order.inboundCandidates.find((item) => item.id === candidateId);
         if (!candidate) return;
         candidate.status = target.value;
+        updateOrderProgress(order);
+        const candidateStageIndex = pipelineStages.indexOf(candidate.status);
+        if (candidateStageIndex >= 0) {
+          if (order.collaboration.mode === "fixed") {
+            order.collaboration.milestones.forEach((milestone) => {
+              const milestoneIndex = pipelineStages.indexOf(milestone.stage);
+              if (milestoneIndex >= 0 && candidateStageIndex >= milestoneIndex) {
+                addBillForStage(order, milestone.stage, milestone.amount);
+              }
+            });
+          } else {
+            const settlementIndex = pipelineStages.indexOf(order.settlementNode);
+            if (settlementIndex >= 0 && candidateStageIndex >= settlementIndex) {
+              addBillForStage(order, order.settlementNode);
+            }
+          }
+        }
         renderPostedOrders();
+        renderWorkOrders();
+        renderOrders();
+        renderStats();
+        renderBills();
       }
 
       function initFilters() {
@@ -2313,6 +3522,13 @@
           option.value = company.id;
           option.textContent = company.name;
           companySelect.appendChild(option);
+        });
+        const levels = Array.from(new Set(jobTemplates.map((job) => job.level)));
+        levels.forEach((level) => {
+          const option = document.createElement("option");
+          option.value = level;
+          option.textContent = level;
+          levelSelect.appendChild(option);
         });
 
         companySelect.addEventListener("change", (event) => {
@@ -2327,15 +3543,73 @@
           renderOrders();
         });
 
+        modeSelect.addEventListener("change", (event) => {
+          filters.mode = event.target.value;
+          paginationState.page = 1;
+          renderOrders();
+        });
+
+        levelSelect.addEventListener("change", (event) => {
+          filters.level = event.target.value;
+          paginationState.page = 1;
+          renderOrders();
+        });
+
+        validitySelect.addEventListener("change", (event) => {
+          filters.validity = event.target.value;
+          paginationState.page = 1;
+          renderOrders();
+        });
+
+        sortSelect.addEventListener("change", (event) => {
+          filters.sort = event.target.value;
+          renderOrders();
+        });
+
         document.getElementById("statusChips").addEventListener("click", (event) => {
           const target = event.target.closest(".chip");
           if (!target) return;
-          document.querySelectorAll(".chip").forEach((chip) => chip.classList.remove("active"));
+          document.querySelectorAll("#statusChips .chip").forEach((chip) => chip.classList.remove("active"));
           target.classList.add("active");
           filters.status = target.dataset.status;
           paginationState.page = 1;
           renderOrders();
         });
+
+        if (exportBtn) {
+          exportBtn.addEventListener("click", () => {
+            exportBtn.blur();
+          });
+        }
+      }
+
+      function initBillFilters() {
+        if (!billSearchInput) return;
+        billSearchInput.addEventListener("input", (event) => {
+          billFilters.search = event.target.value;
+          renderBills();
+        });
+        billStatusSelect.addEventListener("change", (event) => {
+          billFilters.status = event.target.value;
+          renderBills();
+        });
+        billRoleSelect.addEventListener("change", (event) => {
+          billFilters.role = event.target.value;
+          renderBills();
+        });
+        billModeSelect.addEventListener("change", (event) => {
+          billFilters.mode = event.target.value;
+          renderBills();
+        });
+        billTimeSelect.addEventListener("change", (event) => {
+          billFilters.time = event.target.value;
+          renderBills();
+        });
+        if (billExportBtn) {
+          billExportBtn.addEventListener("click", () => {
+            billExportBtn.blur();
+          });
+        }
       }
 
       function initViewSwitch() {
@@ -2360,19 +3634,29 @@
       });
 
       orderList.addEventListener("click", handleAction);
+      workOrderList.addEventListener("click", handleAction);
+      postOrderList.addEventListener("click", handleAction);
+      billList.addEventListener("click", handleAction);
       drawer.addEventListener("click", handleAction);
+      billDrawer.addEventListener("click", handleAction);
+      document.addEventListener("click", handleBillAction);
       document.addEventListener("change", handleCandidateStatusChange);
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && drawer.classList.contains("open")) {
           closeDrawer();
         }
+        if (event.key === "Escape" && billDrawer.classList.contains("open")) {
+          closeBillDrawer();
+        }
       });
       initFilters();
+      initBillFilters();
       initViewSwitch();
       renderStats();
       renderOrders();
       renderWorkOrders();
       renderPostedOrders();
+      renderBills();
       setView("market");
     </script>
   </body>
